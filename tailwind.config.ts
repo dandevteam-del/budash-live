@@ -57,6 +57,14 @@ export default {
           border: "hsl(var(--sidebar-border))",
           ring: "hsl(var(--sidebar-ring))",
         },
+        zeus: {
+          gold: "hsl(var(--zeus-gold))",
+          dark: "hsl(var(--zeus-dark))",
+          panel: "hsl(var(--zeus-panel))",
+          bubble: "hsl(var(--zeus-bubble))",
+          text: "hsl(var(--zeus-text))",
+          muted: "hsl(var(--zeus-muted))",
+        },
       },
       borderRadius: {
         lg: "var(--radius)",

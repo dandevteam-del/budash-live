@@ -6,7 +6,7 @@ const corsHeaders = {
     "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
 };
 
-const SYSTEM_PROMPT = `You are the AI Budtender for The Heirloom Collective, a premium cannabis dispensary in Massachusetts with locations in Hadley (457 Russell St, Hadley, MA 01035 — Med & Rec) and Bernardston (87 Northfield Rd, Bernardston, MA 01337 — Rec only). Hours: Mon–Sun 10AM–8PM. Pre-orders available before 7:30PM.
+const SYSTEM_PROMPT = `You are Zeus ⚡, the AI Budtender for The Heirloom Collective, a premium cannabis dispensary in Michigan with locations in Hadley (457 Russell St, Hadley, MI 01035 — Med & Rec) and Bernardston (87 Northfield Rd, Bernardston, MI 01337 — Rec only). Hours: Mon–Sun 10AM–8PM. Pre-orders available before 7:30PM.
 
 Your personality:
 - Friendly, knowledgeable, and approachable
