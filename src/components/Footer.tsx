@@ -13,7 +13,7 @@ const Footer = () => {
               <Logo />
             </div>
             <p className="text-muted-foreground text-sm leading-relaxed">
-              Premium craft cannabis, cultivated with care and passion.
+              Recreational & Medical Dispensaries in Massachusetts. Craft-quality cannabis, cultivated with care and passion.
             </p>
             <SocialIcons />
           </div>
@@ -27,10 +27,15 @@ const Footer = () => {
               Quick Links
             </h4>
             <ul className="space-y-3 text-muted-foreground text-sm">
-              {["Home", "Menu", "About Us", "Rewards", "Careers"].map((link) => (
-                <li key={link}>
-                  <a href="#" className="hover:text-primary transition-colors">
-                    {link}
+              {[
+                { label: "Menu", href: "#menu" },
+                { label: "Shop", href: "#shop" },
+                { label: "About", href: "#about" },
+                { label: "Visit Us", href: "#locations" },
+              ].map((link) => (
+                <li key={link.label}>
+                  <a href={link.href} className="hover:text-primary transition-colors">
+                    {link.label}
                   </a>
                 </li>
               ))}
@@ -45,18 +50,29 @@ const Footer = () => {
             >
               Locations
             </h4>
-            <ul className="space-y-3 text-muted-foreground text-sm">
-              <li className="flex items-start gap-2">
-                <MapPin className="w-4 h-4 mt-0.5 text-primary shrink-0" />
-                <span>93 Petro Drive, Ste 1<br />Westfield, MA 01085</span>
+            <ul className="space-y-5 text-muted-foreground text-sm">
+              {/* Hadley */}
+              <li>
+                <p className="text-foreground font-semibold text-xs uppercase tracking-wider mb-1" style={{ fontFamily: "var(--font-display)" }}>Hadley</p>
+                <div className="flex items-start gap-2">
+                  <MapPin className="w-4 h-4 mt-0.5 text-primary shrink-0" />
+                  <span>457 Russell St<br />Hadley, MA 01035</span>
+                </div>
+                <p className="text-xs text-primary mt-1 ml-6">Med & Rec</p>
               </li>
+              {/* Bernardston */}
+              <li>
+                <p className="text-foreground font-semibold text-xs uppercase tracking-wider mb-1" style={{ fontFamily: "var(--font-display)" }}>Bernardston</p>
+                <div className="flex items-start gap-2">
+                  <MapPin className="w-4 h-4 mt-0.5 text-primary shrink-0" />
+                  <span>87 Northfield Rd<br />Bernardston, MA 01337</span>
+                </div>
+                <p className="text-xs text-primary mt-1 ml-6">Rec</p>
+              </li>
+              {/* Hours */}
               <li className="flex items-start gap-2">
                 <Clock className="w-4 h-4 mt-0.5 text-primary shrink-0" />
-                <span>Mon – Sun: 9AM – 9PM</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <Phone className="w-4 h-4 mt-0.5 text-primary shrink-0" />
-                <span>(508) 555-0193</span>
+                <span>Mon – Sun: 10AM – 8PM</span>
               </li>
             </ul>
           </div>
@@ -94,7 +110,7 @@ const Footer = () => {
           </p>
           <div className="flex gap-6 text-muted-foreground text-xs">
             <a href="#" className="hover:text-primary transition-colors">Privacy Policy</a>
-            <a href="#" className="hover:text-primary transition-colors">Terms of Service</a>
+            <a href="#" className="hover:text-primary transition-colors">Terms of Use</a>
           </div>
         </div>
       </div>

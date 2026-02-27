@@ -11,21 +11,21 @@ const HeroSection = () => {
       <div className="absolute inset-0 bg-background/60" />
 
       {/* Content */}
-      <div className="relative z-10 text-center px-6 max-w-3xl mx-auto">
+      <div className="relative z-10 text-center px-6 max-w-4xl mx-auto">
         <p
           className="text-primary text-sm uppercase tracking-[0.4em] mb-4"
           style={{ fontFamily: "var(--font-display)" }}
         >
-          Premium Craft Cannabis
+          Recreational & Medical Dispensaries in Massachusetts
         </p>
         <h1
           className="text-foreground text-5xl sm:text-6xl md:text-7xl font-bold uppercase leading-[1.1] tracking-wide mb-6"
           style={{ fontFamily: "var(--font-display)" }}
         >
-          Grown with Purpose, Crafted with Care
+          Craft-Quality Massachusetts Cannabis
         </h1>
         <p className="text-muted-foreground text-lg sm:text-xl mb-10 max-w-xl mx-auto leading-relaxed">
-          Experience the finest selection of artisan cannabis products, cultivated with passion and precision.
+          Premium flower, pre‑rolls, concentrates, edibles & vapes — cultivated with passion and precision.
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <a
