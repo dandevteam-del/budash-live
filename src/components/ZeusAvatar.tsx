@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import zeusVideo from "@/assets/zeus-avatar-animated.mp4";
 import zeusImg from "@/assets/zeus-avatar.png";
 
 export type AvatarState = "idle" | "thinking" | "speaking" | "happy" | "confused";
@@ -33,10 +34,14 @@ const ZeusAvatar = ({
         ease: "easeInOut",
       }}
     >
-      <img
-        src={zeusImg}
-        alt="Zeus AI Budtender"
-        className="w-full h-full object-contain drop-shadow-lg"
+      <video
+        src={zeusVideo}
+        poster={zeusImg}
+        autoPlay
+        muted
+        loop
+        playsInline
+        className="w-full h-full object-contain"
         draggable={false}
       />
     </motion.div>
