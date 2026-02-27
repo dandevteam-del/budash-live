@@ -126,8 +126,8 @@ const BudtenderChat = () => {
               animate={{ scale: [1, 1.4, 1], opacity: [0.5, 0.2, 0.5] }}
               transition={{ repeat: Infinity, duration: 3, ease: "easeInOut" }}
             />
-            <div className="relative w-16 h-16 rounded-full bg-zeus-dark border-2 border-zeus-gold/50 flex items-center justify-center shadow-[0_0_24px_hsl(var(--zeus-gold)/0.3)] group-hover:shadow-[0_0_32px_hsl(var(--zeus-gold)/0.5)] transition-shadow">
-              <ZeusAvatar state={avatarState} size={40} />
+            <div className="relative w-20 h-20 flex items-center justify-center">
+              <ZeusAvatar state={avatarState} size={72} />
             </div>
             {/* Label */}
             <motion.span
@@ -155,8 +155,8 @@ const BudtenderChat = () => {
             <div className="relative px-5 py-4 flex items-center justify-between shrink-0 border-b border-zeus-gold/10">
               <div className="absolute inset-0 bg-gradient-to-r from-zeus-gold/5 to-transparent" />
               <div className="relative flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-zeus-dark border border-zeus-gold/30 flex items-center justify-center">
-                  <ZeusAvatar state={avatarState} size={28} />
+                <div className="w-10 h-10 flex items-center justify-center">
+                  <ZeusAvatar state={avatarState} size={36} />
                 </div>
                 <div>
                   <h3
@@ -194,8 +194,8 @@ const BudtenderChat = () => {
                   className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}
                 >
                   {msg.role === "assistant" && (
-                    <div className="w-6 h-6 rounded-full bg-zeus-dark border border-zeus-gold/20 flex items-center justify-center shrink-0 mt-1 mr-2">
-                      <ZeusAvatar state={i === messages.length - 1 ? avatarState : "idle"} size={18} />
+                    <div className="w-6 h-6 flex items-center justify-center shrink-0 mt-1 mr-2">
+                      <ZeusAvatar state={i === messages.length - 1 ? avatarState : "idle"} size={24} />
                     </div>
                   )}
                   <div
@@ -223,8 +223,8 @@ const BudtenderChat = () => {
                   animate={{ opacity: 1 }}
                   className="flex items-start gap-2"
                 >
-                  <div className="w-6 h-6 rounded-full bg-zeus-dark border border-zeus-gold/20 flex items-center justify-center shrink-0 mt-1">
-                    <ZeusAvatar state="thinking" size={18} />
+                  <div className="w-6 h-6 flex items-center justify-center shrink-0 mt-1">
+                    <ZeusAvatar state="thinking" size={24} />
                   </div>
                   <div className="bg-zeus-bubble rounded-2xl rounded-bl-md px-4 py-3">
                     <span className="inline-flex gap-1 text-zeus-gold">
