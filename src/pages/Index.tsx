@@ -10,6 +10,7 @@ import HighTAC from "@/components/HighTAC";
 import BestDispensary from "@/components/BestDispensary";
 import AboutSection from "@/components/AboutSection";
 import Footer from "@/components/Footer";
+import BudtenderChat from "@/components/BudtenderChat";
 
 const Index = () => {
   const [verified, setVerified] = useState(false);
@@ -32,6 +33,7 @@ const Index = () => {
         <AboutSection />
       </main>
       <Footer />
+      <BudtenderChat />
     </div>
   );
 };
