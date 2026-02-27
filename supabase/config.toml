@@ -1,0 +1,4 @@
+project_id = "sgpjawczdwekcdximzsb"
+
+[functions.budtender]
+verify_jwt = false
