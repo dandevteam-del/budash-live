@@ -15,13 +15,13 @@ const AboutSection = () => {
           Rooted in Tradition
         </h2>
         <p className="text-muted-foreground text-lg leading-relaxed max-w-3xl mx-auto mb-6">
-          At The Heirloom Collective, we believe in honoring the plant and the people who cultivate it. 
-          Our commitment to quality starts at the seed and extends through every step of the growing process. 
-          We work with local growers who share our passion for clean, sustainable cultivation practices.
+          In our state-of-the-art facility, The Heirloom Collective combines world-class genetics with an incredibly 
+          talented cultivation and processing team. Our innovative cultivation technique does not use foliar or pesticides — 
+          we focus on optimal climate and microbial root-environment to maintain plant health naturally.
         </p>
         <p className="text-muted-foreground text-lg leading-relaxed max-w-3xl mx-auto mb-10">
           Every product on our shelves is carefully selected and tested to ensure the highest standards 
-          of purity, potency, and flavor. We're proud to serve our community with transparency and integrity.
+          of purity, potency, and flavor. We're proud to serve our Massachusetts community with transparency and integrity.
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 mt-16">
           {[

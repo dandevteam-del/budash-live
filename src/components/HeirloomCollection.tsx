@@ -23,9 +23,9 @@ const HeirloomCollection = () => {
         >
           The Heirloom Collection
         </h2>
-        <p className="text-muted-foreground text-lg sm:text-xl max-w-2xl mx-auto leading-relaxed mb-10">
-          Our signature line of carefully curated strains and products, grown and crafted exclusively 
-          for The Heirloom Collective. Premium quality you won't find anywhere else.
+        <p className="text-muted-foreground text-lg sm:text-xl max-w-3xl mx-auto leading-relaxed mb-10">
+          Our Heirloom lineup brings craft-quality flower, pre‑rolls, concentrates, edibles & vapes — 
+          grown and crafted exclusively for The Heirloom Collective. Premium quality you won't find anywhere else.
         </p>
         <a
           href="#menu"

@@ -1,37 +1,83 @@
 import { useState } from "react";
-import { Menu, X, MapPin, Phone, Clock } from "lucide-react";
+import { Menu, X, MapPin, ChevronDown } from "lucide-react";
 import Logo from "./Logo";
 
+const locations = [
+  {
+    name: "The Heirloom Collective Medical Marijuana Dispensary Hadley",
+    shortName: "Hadley",
+    address: "457 Russell St",
+    city: "Hadley, MA 01035",
+    types: ["Med", "Rec"],
+  },
+  {
+    name: "The Heirloom Collective Weed Dispensary Bernardston",
+    shortName: "Bernardston",
+    address: "87 Northfield Rd",
+    city: "Bernardston, MA 01337",
+    types: ["Rec"],
+  },
+];
+
 const navLinks = [
-  { label: "Home", href: "#" },
   { label: "Menu", href: "#menu" },
+  { label: "Shop", href: "#shop" },
   { label: "About", href: "#about" },
-  { label: "Locations", href: "#locations" },
-  { label: "Contact", href: "#contact" },
+  { label: "Visit Us", href: "#locations" },
 ];
 
 const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [locationOpen, setLocationOpen] = useState(false);
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-card/95 backdrop-blur-md border-b border-secondary">
-      {/* Top bar */}
+      {/* Top bar - Pre-orders + location */}
       <div className="bg-secondary/50 py-1.5 hidden md:block">
         <div className="max-w-7xl mx-auto px-6 flex items-center justify-between text-xs text-muted-foreground">
-          <div className="flex items-center gap-6">
-            <span className="flex items-center gap-1.5">
-              <MapPin className="w-3 h-3" />
-              Multiple Locations in MA
-            </span>
-            <span className="flex items-center gap-1.5">
-              <Phone className="w-3 h-3" />
-              (508) 555-0193
-            </span>
+          <div className="flex items-center gap-4">
+            <span className="text-primary font-semibold">Pre-Orders Open</span>
+            <span className="text-muted-foreground/60">•</span>
+            <span>Order Before 7:30PM</span>
           </div>
-          <span className="flex items-center gap-1.5">
-            <Clock className="w-3 h-3" />
-            Open Daily 9AM – 9PM
-          </span>
+          <div className="relative">
+            <button
+              onClick={() => setLocationOpen(!locationOpen)}
+              className="flex items-center gap-1.5 hover:text-foreground transition-colors"
+            >
+              <MapPin className="w-3 h-3" />
+              <span className="font-medium uppercase tracking-wider" style={{ fontFamily: "var(--font-display)" }}>Find a store</span>
+              <ChevronDown className="w-3 h-3" />
+            </button>
+            {locationOpen && (
+              <div className="absolute right-0 top-full mt-2 w-72 bg-card border border-secondary rounded-lg shadow-xl overflow-hidden z-50">
+                {locations.map((loc) => (
+                  <div key={loc.shortName} className="p-4 border-b border-secondary/50 last:border-0 hover:bg-secondary/30 transition-colors">
+                    <h4
+                      className="text-foreground text-xs font-bold uppercase tracking-wider mb-1"
+                      style={{ fontFamily: "var(--font-display)" }}
+                    >
+                      {loc.shortName}
+                    </h4>
+                    <p className="text-muted-foreground text-xs">{loc.address}</p>
+                    <p className="text-muted-foreground text-xs mb-2">{loc.city}</p>
+                    <div className="flex gap-2">
+                      {loc.types.map((type) => (
+                        <a
+                          key={type}
+                          href="#menu"
+                          className="text-[10px] font-semibold uppercase tracking-wider bg-primary/20 text-primary px-2 py-0.5 rounded hover:bg-primary/30 transition-colors"
+                          style={{ fontFamily: "var(--font-display)" }}
+                        >
+                          Shop {type}
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
       </div>
 
@@ -87,6 +133,16 @@ const Navbar = () => {
               {link.label}
             </a>
           ))}
+          {/* Mobile locations */}
+          <div className="pt-4 border-t border-secondary/50">
+            <p className="text-xs text-muted-foreground uppercase tracking-widest mb-3" style={{ fontFamily: "var(--font-display)" }}>Locations</p>
+            {locations.map((loc) => (
+              <div key={loc.shortName} className="mb-3">
+                <p className="text-foreground text-sm font-semibold">{loc.shortName}</p>
+                <p className="text-muted-foreground text-xs">{loc.address}, {loc.city}</p>
+              </div>
+            ))}
+          </div>
           <a
             href="#menu"
             onClick={() => setMobileOpen(false)}

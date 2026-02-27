@@ -28,7 +28,7 @@ const BestDispensary = () => {
           </h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto leading-relaxed">
             Voted by the community and recognized for our commitment to quality, service, 
-            and the finest cannabis products in the state.
+            and the finest cannabis products in the state. Serving Hadley & Bernardston.
           </p>
         </div>
 
@@ -38,7 +38,7 @@ const BestDispensary = () => {
             {
               icon: Leaf,
               title: "Premium Flower",
-              desc: "Hand-selected, locally grown craft cannabis from top cultivators.",
+              desc: "Hand-selected, locally grown craft cannabis from top Massachusetts cultivators.",
             },
             {
               icon: Award,
