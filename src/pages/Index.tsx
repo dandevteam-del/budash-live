@@ -12,6 +12,7 @@ import AboutSection from "@/components/AboutSection";
 import Footer from "@/components/Footer";
 import BudtenderChat from "@/components/BudtenderChat";
 import ScrollReveal from "@/components/ScrollReveal";
+import MobileOrderButton from "@/components/MobileOrderButton";
 
 const Index = () => {
   const [verified, setVerified] = useState(false);
@@ -34,6 +35,7 @@ const Index = () => {
         <ScrollReveal delay={0.05}><AboutSection /></ScrollReveal>
       </main>
       <Footer />
+      <MobileOrderButton />
       <BudtenderChat />
     </div>
   );
