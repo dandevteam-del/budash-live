@@ -1,6 +1,5 @@
 import { motion, useMotionValue, useTransform, useSpring, type TargetAndTransition } from "framer-motion";
 import { useState, useEffect, useCallback, useRef } from "react";
-import zeusVideo from "@/assets/zeus-avatar-animated.mp4";
 import zeusImg from "@/assets/zeus-avatar.png";
 
 export type AvatarState = "idle" | "thinking" | "speaking" | "happy" | "confused";
@@ -216,17 +215,15 @@ const ZeusAvatar = ({
       onClick={handleClick}
       whileTap={{ scale: 0.85 }}
     >
-      <video
-        src={zeusVideo}
-        poster={zeusImg}
-        autoPlay
-        muted
-        loop
-        playsInline
-        className="w-full h-full object-contain pointer-events-none"
+      <img
+        src={zeusImg}
+        alt="Zeus AI Budtender"
+        className="w-full h-full object-contain pointer-events-none select-none"
         draggable={false}
         style={{
-          filter: isHovered ? "drop-shadow(0 0 8px hsl(43 90% 60% / 0.6))" : "none",
+          filter: isHovered
+            ? "drop-shadow(0 0 8px hsl(43 90% 60% / 0.6))"
+            : "drop-shadow(0 0 4px hsl(43 90% 60% / 0.25))",
           transition: "filter 0.3s ease",
         }}
       />
