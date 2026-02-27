@@ -13,7 +13,7 @@ const Footer = () => {
               <Logo />
             </div>
             <p className="text-muted-foreground text-sm leading-relaxed">
-              Recreational & Medical Dispensaries in Massachusetts. Craft-quality cannabis, cultivated with care and passion.
+              Recreational & Medical Dispensaries in Michigan. Craft-quality cannabis, cultivated with care and passion.
             </p>
             <SocialIcons />
           </div>
@@ -56,7 +56,7 @@ const Footer = () => {
                 <p className="text-foreground font-semibold text-xs uppercase tracking-wider mb-1" style={{ fontFamily: "var(--font-display)" }}>Hadley</p>
                 <div className="flex items-start gap-2">
                   <MapPin className="w-4 h-4 mt-0.5 text-primary shrink-0" />
-                  <span>457 Russell St<br />Hadley, MA 01035</span>
+                  <span>457 Russell St<br />Hadley, MI 01035</span>
                 </div>
                 <p className="text-xs text-primary mt-1 ml-6">Med & Rec</p>
               </li>
@@ -65,7 +65,7 @@ const Footer = () => {
                 <p className="text-foreground font-semibold text-xs uppercase tracking-wider mb-1" style={{ fontFamily: "var(--font-display)" }}>Bernardston</p>
                 <div className="flex items-start gap-2">
                   <MapPin className="w-4 h-4 mt-0.5 text-primary shrink-0" />
-                  <span>87 Northfield Rd<br />Bernardston, MA 01337</span>
+                  <span>87 Northfield Rd<br />Bernardston, MI 01337</span>
                 </div>
                 <p className="text-xs text-primary mt-1 ml-6">Rec</p>
               </li>

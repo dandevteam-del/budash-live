@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 
 const HeroSection = () => {
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-32">
       {/* Background */}
       <div
         className="absolute inset-0 bg-cover bg-center"
@@ -20,7 +20,7 @@ const HeroSection = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
         >
-          Recreational & Medical Dispensaries in Massachusetts
+          Recreational & Medical Dispensaries in Michigan
         </motion.p>
         <motion.h1
           className="text-foreground text-5xl sm:text-6xl md:text-7xl font-bold uppercase leading-[1.1] tracking-wide mb-6"
@@ -29,7 +29,7 @@ const HeroSection = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.4 }}
         >
-          Craft-Quality Massachusetts Cannabis
+          Craft-Quality Michigan Cannabis
         </motion.h1>
         <motion.p
           className="text-muted-foreground text-lg sm:text-xl mb-10 max-w-xl mx-auto leading-relaxed"

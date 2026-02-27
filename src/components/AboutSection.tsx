@@ -18,7 +18,7 @@ const AboutSection = () => {
         <ScrollReveal delay={0.2}>
           <p className="text-muted-foreground text-lg leading-relaxed max-w-3xl mx-auto mb-10">
             Every product on our shelves is carefully selected and tested to ensure the highest standards 
-            of purity, potency, and flavor. We're proud to serve our Massachusetts community with transparency and integrity.
+            of purity, potency, and flavor. We're proud to serve our Michigan community with transparency and integrity.
           </p>
         </ScrollReveal>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 mt-16">
