@@ -1,21 +1,41 @@
-import heroVideo from "@/assets/hero-video.mp4";
+import heroIndoor from "@/assets/hero-indoor.mp4";
+import heroOutdoor from "@/assets/hero-outdoor.mp4";
 import heroImg from "@/assets/hero-main.jpg";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
+import { useState, useEffect, useCallback } from "react";
+
+const VIDEOS = [heroIndoor, heroOutdoor];
+const CYCLE_DURATION = 10_000; // ms per video
 
 const HeroSection = () => {
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const cycle = useCallback(() => {
+    setActiveIndex((prev) => (prev + 1) % VIDEOS.length);
+  }, []);
+
+  useEffect(() => {
+    const timer = setInterval(cycle, CYCLE_DURATION);
+    return () => clearInterval(timer);
+  }, [cycle]);
+
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-32">
-      {/* Video Background */}
-      <video
-        autoPlay
-        muted
-        loop
-        playsInline
-        poster={heroImg}
-        className="absolute inset-0 w-full h-full object-cover"
-      >
-        <source src={heroVideo} type="video/mp4" />
-      </video>
+      {/* Video Background with crossfade */}
+      {VIDEOS.map((src, i) => (
+        <video
+          key={i}
+          autoPlay
+          muted
+          loop
+          playsInline
+          poster={i === 0 ? heroImg : undefined}
+          className="absolute inset-0 w-full h-full object-cover transition-opacity duration-[2000ms] ease-in-out"
+          style={{ opacity: i === activeIndex ? 1 : 0 }}
+        >
+          <source src={src} type="video/mp4" />
+        </video>
+      ))}
       <div className="absolute inset-0 bg-background/60" />
 
       {/* Content */}
@@ -67,6 +87,22 @@ const HeroSection = () => {
             Our Story
           </a>
         </motion.div>
+      </div>
+
+      {/* Video indicator dots */}
+      <div className="absolute bottom-20 left-1/2 -translate-x-1/2 z-10 flex gap-2">
+        {VIDEOS.map((_, i) => (
+          <button
+            key={i}
+            onClick={() => setActiveIndex(i)}
+            className={`w-2 h-2 rounded-full transition-all duration-500 ${
+              i === activeIndex
+                ? "bg-primary w-6"
+                : "bg-foreground/30 hover:bg-foreground/50"
+            }`}
+            aria-label={i === 0 ? "Indoor cultivation" : "Outdoor cultivation"}
+          />
+        ))}
       </div>
 
       {/* Scroll indicator */}
