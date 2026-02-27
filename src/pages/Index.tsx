@@ -1,5 +1,10 @@
 import { useState } from "react";
 import AgeGate from "@/components/AgeGate";
+import Navbar from "@/components/Navbar";
+import HeroSection from "@/components/HeroSection";
+import CategoryGrid from "@/components/CategoryGrid";
+import AboutSection from "@/components/AboutSection";
+import Footer from "@/components/Footer";
 
 const Index = () => {
   const [verified, setVerified] = useState(false);
@@ -9,18 +14,14 @@ const Index = () => {
   }
 
   return (
-    <div className="min-h-screen bg-background flex items-center justify-center">
-      <div className="text-center">
-        <h1
-          className="text-4xl font-bold text-foreground mb-4 uppercase tracking-wide"
-          style={{ fontFamily: "var(--font-display)" }}
-        >
-          Welcome to The Heirloom Collective
-        </h1>
-        <p className="text-muted-foreground text-lg">
-          Premium craft cannabis, grown with care.
-        </p>
-      </div>
+    <div className="min-h-screen bg-background">
+      <Navbar />
+      <main>
+        <HeroSection />
+        <CategoryGrid />
+        <AboutSection />
+      </main>
+      <Footer />
     </div>
   );
 };
