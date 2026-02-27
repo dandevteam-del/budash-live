@@ -47,6 +47,15 @@
 
     --font-display: 'Oswald', sans-serif;
     --font-body: 'Inter', sans-serif;
+
+    /* Zeus widget tokens */
+    --zeus-gold: 43 90% 60%;
+    --zeus-dark: 220 15% 8%;
+    --zeus-panel: 220 14% 10%;
+    --zeus-bubble: 220 12% 16%;
+    --zeus-text: 45 20% 88%;
+    --zeus-muted: 45 10% 50%;
+    --zeus-input-bg: 220 14% 8%;
   }
 
   .dark {
