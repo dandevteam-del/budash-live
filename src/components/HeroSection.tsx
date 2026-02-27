@@ -1,4 +1,5 @@
 import heroImg from "@/assets/hero-main.jpg";
+import { motion } from "framer-motion";
 
 const HeroSection = () => {
   return (
@@ -12,22 +13,38 @@ const HeroSection = () => {
 
       {/* Content */}
       <div className="relative z-10 text-center px-6 max-w-4xl mx-auto">
-        <p
+        <motion.p
           className="text-primary text-sm uppercase tracking-[0.4em] mb-4"
           style={{ fontFamily: "var(--font-display)" }}
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
         >
           Recreational & Medical Dispensaries in Massachusetts
-        </p>
-        <h1
+        </motion.p>
+        <motion.h1
           className="text-foreground text-5xl sm:text-6xl md:text-7xl font-bold uppercase leading-[1.1] tracking-wide mb-6"
           style={{ fontFamily: "var(--font-display)" }}
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.4 }}
         >
           Craft-Quality Massachusetts Cannabis
-        </h1>
-        <p className="text-muted-foreground text-lg sm:text-xl mb-10 max-w-xl mx-auto leading-relaxed">
+        </motion.h1>
+        <motion.p
+          className="text-muted-foreground text-lg sm:text-xl mb-10 max-w-xl mx-auto leading-relaxed"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.6 }}
+        >
           Premium flower, pre‑rolls, concentrates, edibles & vapes — cultivated with passion and precision.
-        </p>
-        <div className="flex flex-col sm:flex-row gap-4 justify-center">
+        </motion.p>
+        <motion.div
+          className="flex flex-col sm:flex-row gap-4 justify-center"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.8 }}
+        >
           <a
             href="#menu"
             className="bg-primary text-primary-foreground px-10 py-4 text-sm font-semibold uppercase tracking-widest rounded hover:opacity-90 transition-opacity"
@@ -42,13 +59,18 @@ const HeroSection = () => {
           >
             Our Story
           </a>
-        </div>
+        </motion.div>
       </div>
 
       {/* Scroll indicator */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10">
+      <motion.div
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1, delay: 1.2 }}
+      >
         <div className="w-px h-16 bg-gradient-to-b from-transparent to-primary/60" />
-      </div>
+      </motion.div>
     </section>
   );
 };
