@@ -11,26 +11,25 @@ const ZeusAvatar = ({
   state?: AvatarState;
   size?: number;
 }) => {
-  const isThinking = state === "thinking";
-
   return (
     <motion.div
       className="relative"
       style={{ width: size, height: size }}
-      animate={
-        isThinking
+      animate={{
+        y: [0, -2, 0],
+        ...(state === "thinking"
           ? { rotate: [0, -3, 3, -3, 0] }
           : state === "speaking"
           ? { scale: [1, 1.06, 1] }
           : state === "happy"
-          ? { y: [0, -3, 0] }
+          ? { y: [0, -4, 0] }
           : state === "confused"
           ? { rotate: [0, -5, 5, 0] }
-          : {}
-      }
+          : {}),
+      }}
       transition={{
         repeat: Infinity,
-        duration: isThinking ? 1.2 : state === "speaking" ? 0.6 : 1.8,
+        duration: 2,
         ease: "easeInOut",
       }}
     >
