@@ -2,8 +2,12 @@ import { useState } from "react";
 import AgeGate from "@/components/AgeGate";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
+import HeirloomCollection from "@/components/HeirloomCollection";
 import ShopCollection from "@/components/ShopCollection";
+import MixNMatch from "@/components/MixNMatch";
 import CategoryGrid from "@/components/CategoryGrid";
+import HighTAC from "@/components/HighTAC";
+import BestDispensary from "@/components/BestDispensary";
 import AboutSection from "@/components/AboutSection";
 import Footer from "@/components/Footer";
 
@@ -19,8 +23,12 @@ const Index = () => {
       <Navbar />
       <main>
         <HeroSection />
+        <HeirloomCollection />
         <ShopCollection />
+        <MixNMatch />
         <CategoryGrid />
+        <HighTAC />
+        <BestDispensary />
         <AboutSection />
       </main>
       <Footer />
