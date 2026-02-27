@@ -7,14 +7,14 @@ const locations = [
     name: "The Heirloom Collective Medical Marijuana Dispensary Hadley",
     shortName: "Hadley",
     address: "457 Russell St",
-    city: "Hadley, MA 01035",
+    city: "Hadley, MI 01035",
     types: ["Med", "Rec"],
   },
   {
     name: "The Heirloom Collective Weed Dispensary Bernardston",
     shortName: "Bernardston",
     address: "87 Northfield Rd",
-    city: "Bernardston, MA 01337",
+    city: "Bernardston, MI 01337",
     types: ["Rec"],
   },
 ];
