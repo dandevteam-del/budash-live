@@ -2,6 +2,7 @@ import { useState } from "react";
 import AgeGate from "@/components/AgeGate";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
+import ShopCollection from "@/components/ShopCollection";
 import CategoryGrid from "@/components/CategoryGrid";
 import AboutSection from "@/components/AboutSection";
 import Footer from "@/components/Footer";
@@ -18,6 +19,7 @@ const Index = () => {
       <Navbar />
       <main>
         <HeroSection />
+        <ShopCollection />
         <CategoryGrid />
         <AboutSection />
       </main>
