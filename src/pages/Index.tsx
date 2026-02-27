@@ -11,6 +11,7 @@ import BestDispensary from "@/components/BestDispensary";
 import AboutSection from "@/components/AboutSection";
 import Footer from "@/components/Footer";
 import BudtenderChat from "@/components/BudtenderChat";
+import ScrollReveal from "@/components/ScrollReveal";
 
 const Index = () => {
   const [verified, setVerified] = useState(false);
@@ -24,13 +25,13 @@ const Index = () => {
       <Navbar />
       <main>
         <HeroSection />
-        <HeirloomCollection />
-        <ShopCollection />
-        <MixNMatch />
-        <CategoryGrid />
-        <HighTAC />
-        <BestDispensary />
-        <AboutSection />
+        <ScrollReveal><HeirloomCollection /></ScrollReveal>
+        <ScrollReveal delay={0.05}><ShopCollection /></ScrollReveal>
+        <ScrollReveal delay={0.05}><MixNMatch /></ScrollReveal>
+        <ScrollReveal delay={0.05}><CategoryGrid /></ScrollReveal>
+        <ScrollReveal delay={0.05}><HighTAC /></ScrollReveal>
+        <ScrollReveal delay={0.05}><BestDispensary /></ScrollReveal>
+        <ScrollReveal delay={0.05}><AboutSection /></ScrollReveal>
       </main>
       <Footer />
       <BudtenderChat />
