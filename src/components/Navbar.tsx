@@ -29,6 +29,9 @@ const navLinks = [
 const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [locationOpen, setLocationOpen] = useState(false);
+  const [visible, setVisible] = useState(true);
+  const [hovered, setHovered] = useState(false);
+  const lastScrollY = useRef(0);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -43,8 +46,28 @@ const Navbar = () => {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [locationOpen]);
 
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+      if (currentScrollY > lastScrollY.current && currentScrollY > 80) {
+        setVisible(false);
+      } else {
+        setVisible(true);
+      }
+      lastScrollY.current = currentScrollY;
+    };
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-card/95 backdrop-blur-md border-b border-secondary">
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 bg-card/95 backdrop-blur-md border-b border-secondary transition-transform duration-300 ${
+        visible || hovered ? "translate-y-0" : "-translate-y-full"
+      }`}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+    >
       {/* Top bar - Pre-orders + location */}
       <div className="bg-secondary/50 py-1.5 hidden md:block">
         <div className="max-w-7xl mx-auto px-6 flex items-center justify-between text-xs text-muted-foreground">
