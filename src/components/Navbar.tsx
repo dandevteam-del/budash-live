@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { useNavigate } from "react-router-dom";
 import { Menu, X, MapPin, ChevronDown } from "lucide-react";
 import Logo from "./Logo";
 
@@ -20,8 +21,8 @@ const locations = [
 ];
 
 const navLinks = [
-  { label: "Menu", href: "#menu" },
-  { label: "Shop", href: "#shop" },
+  { label: "Menu", href: "/menu" },
+  { label: "Shop", href: "/menu" },
   { label: "About", href: "#about" },
   { label: "Visit Us", href: "#locations" },
 ];
@@ -125,20 +126,30 @@ const Navbar = () => {
         <ul className="hidden md:flex items-center gap-8">
           {navLinks.map((link) => (
             <li key={link.label}>
-              <a
-                href={link.href}
-                className="text-foreground/80 hover:text-primary text-xs uppercase tracking-[0.2em] font-medium transition-colors"
-                style={{ fontFamily: "var(--font-display)" }}
-              >
-                {link.label}
-              </a>
+              {link.href.startsWith("/") ? (
+                <a
+                  href={link.href}
+                  className="text-foreground/80 hover:text-primary text-xs uppercase tracking-[0.2em] font-medium transition-colors"
+                  style={{ fontFamily: "var(--font-display)" }}
+                >
+                  {link.label}
+                </a>
+              ) : (
+                <a
+                  href={link.href}
+                  className="text-foreground/80 hover:text-primary text-xs uppercase tracking-[0.2em] font-medium transition-colors"
+                  style={{ fontFamily: "var(--font-display)" }}
+                >
+                  {link.label}
+                </a>
+              )}
             </li>
           ))}
         </ul>
 
         {/* Order button */}
         <a
-          href="#menu"
+          href="/menu"
           className="hidden md:inline-block bg-primary text-primary-foreground px-6 py-2.5 text-xs font-semibold uppercase tracking-widest rounded hover:opacity-90 transition-opacity"
           style={{ fontFamily: "var(--font-display)" }}
         >

@@ -6,7 +6,7 @@ import HeirloomCollection from "@/components/HeirloomCollection";
 import ShopCollection from "@/components/ShopCollection";
 import MixNMatch from "@/components/MixNMatch";
 import CategoryGrid from "@/components/CategoryGrid";
-import HighTAC from "@/components/HighTAC";
+import HighTHC from "@/components/HighTAC";
 import BestDispensary from "@/components/BestDispensary";
 import AboutSection from "@/components/AboutSection";
 import Footer from "@/components/Footer";
@@ -30,7 +30,7 @@ const Index = () => {
         <ScrollReveal delay={0.05}><ShopCollection /></ScrollReveal>
         <ScrollReveal delay={0.05}><MixNMatch /></ScrollReveal>
         <ScrollReveal delay={0.05}><CategoryGrid /></ScrollReveal>
-        <ScrollReveal delay={0.05}><HighTAC /></ScrollReveal>
+        <ScrollReveal delay={0.05}><HighTHC /></ScrollReveal>
         <ScrollReveal delay={0.05}><BestDispensary /></ScrollReveal>
         <ScrollReveal delay={0.05}><AboutSection /></ScrollReveal>
       </main>
