@@ -22,7 +22,7 @@ const locations = [
 
 const navLinks = [
   { label: "Menu", href: "/menu" },
-  { label: "Shop", href: "/menu" },
+  { label: "Shop", href: "#shop" },
   { label: "About", href: "#about" },
   { label: "Visit Us", href: "#locations" },
 ];
