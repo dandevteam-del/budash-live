@@ -14,7 +14,66 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      products: {
+        Row: {
+          brand: string | null
+          category: string
+          cbd_percentage: number | null
+          created_at: string
+          description: string | null
+          featured: boolean
+          id: string
+          image_url: string | null
+          in_stock: boolean
+          name: string
+          price: number
+          stock_quantity: number
+          strain_type: string | null
+          subcategory: string | null
+          thc_percentage: number | null
+          updated_at: string
+          weight: string | null
+        }
+        Insert: {
+          brand?: string | null
+          category?: string
+          cbd_percentage?: number | null
+          created_at?: string
+          description?: string | null
+          featured?: boolean
+          id?: string
+          image_url?: string | null
+          in_stock?: boolean
+          name: string
+          price: number
+          stock_quantity?: number
+          strain_type?: string | null
+          subcategory?: string | null
+          thc_percentage?: number | null
+          updated_at?: string
+          weight?: string | null
+        }
+        Update: {
+          brand?: string | null
+          category?: string
+          cbd_percentage?: number | null
+          created_at?: string
+          description?: string | null
+          featured?: boolean
+          id?: string
+          image_url?: string | null
+          in_stock?: boolean
+          name?: string
+          price?: number
+          stock_quantity?: number
+          strain_type?: string | null
+          subcategory?: string | null
+          thc_percentage?: number | null
+          updated_at?: string
+          weight?: string | null
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
