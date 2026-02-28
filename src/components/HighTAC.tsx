@@ -1,7 +1,7 @@
 import highTacImg from "@/assets/high-tac.jpg";
 import ScrollReveal from "./ScrollReveal";
 
-const HighTAC = () => {
+const HighTHC = () => {
   return (
     <section className="py-20 bg-secondary/20">
       <div className="max-w-7xl mx-auto px-6">
@@ -10,16 +10,16 @@ const HighTAC = () => {
           <ScrollReveal direction="left">
             <div>
               <p className="text-primary text-xs uppercase tracking-[0.4em] mb-3" style={{ fontFamily: "var(--font-display)" }}>Maximum Potency</p>
-              <h2 className="text-foreground text-4xl sm:text-5xl font-bold uppercase tracking-wide mb-6 leading-tight" style={{ fontFamily: "var(--font-display)" }}>High TAC</h2>
+              <h2 className="text-foreground text-4xl sm:text-5xl font-bold uppercase tracking-wide mb-6 leading-tight" style={{ fontFamily: "var(--font-display)" }}>High THC</h2>
               <p className="text-muted-foreground text-lg leading-relaxed mb-6">
-                For the connoisseur seeking the highest potency flower available. Our High TAC selection 
-                features strains testing at the top of their class, delivering maximum total active 
-                cannabinoids for an unmatched experience.
+                For the connoisseur seeking the highest potency flower available. Our High THC selection 
+                features strains testing at the top of their class, delivering maximum THC content
+                for an unmatched experience.
               </p>
               <div className="grid grid-cols-3 gap-4 mb-8">
                 {[
                   { value: "30%+", label: "THC" },
-                  { value: "35%+", label: "Total TAC" },
+                  { value: "35%+", label: "Total THC" },
                   { value: "Top 1%", label: "Potency" },
                 ].map((stat) => (
                   <div key={stat.label} className="bg-card rounded-lg p-4 text-center border border-secondary/50">
@@ -28,8 +28,8 @@ const HighTAC = () => {
                   </div>
                 ))}
               </div>
-              <a href="#menu" className="inline-block bg-primary text-primary-foreground px-10 py-4 text-sm font-semibold uppercase tracking-widest rounded hover:opacity-90 transition-opacity" style={{ fontFamily: "var(--font-display)" }}>
-                Shop High TAC
+              <a href="/menu" className="inline-block bg-primary text-primary-foreground px-10 py-4 text-sm font-semibold uppercase tracking-widest rounded hover:opacity-90 transition-opacity" style={{ fontFamily: "var(--font-display)" }}>
+                Shop High THC
               </a>
             </div>
           </ScrollReveal>
@@ -37,7 +37,7 @@ const HighTAC = () => {
           {/* Image */}
           <ScrollReveal direction="right" delay={0.15}>
             <div className="relative rounded-lg overflow-hidden aspect-square order-first lg:order-last">
-              <img src={highTacImg} alt="High TAC cannabis flower" className="w-full h-full object-cover" loading="lazy" />
+              <img src={highTacImg} alt="High THC cannabis flower" className="w-full h-full object-cover" loading="lazy" />
               <div className="absolute inset-0 bg-gradient-to-t from-background/40 to-transparent" />
             </div>
           </ScrollReveal>
@@ -47,4 +47,4 @@ const HighTAC = () => {
   );
 };
 
-export default HighTAC;
+export default HighTHC;
