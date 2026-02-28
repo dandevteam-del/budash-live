@@ -5,15 +5,15 @@ import product4 from "@/assets/product-4.jpg";
 import ScrollReveal from "./ScrollReveal";
 
 const products = [
-  { name: "OG Kush", category: "Flower", type: "Indica", thc: "24%", price: "$45", image: product1 },
-  { name: "Golden Cartridge", category: "Vape", type: "Hybrid", thc: "89%", price: "$55", image: product2 },
-  { name: "Green Apple Gummies", category: "Edible", type: "Sativa", thc: "10mg", price: "$25", image: product3 },
-  { name: "King Size Pre-Roll", category: "Pre-Roll", type: "Indica", thc: "28%", price: "$15", image: product4 },
+  { name: "OG Kush", category: "Flower", menuCategory: "Flower", type: "Indica", thc: "24%", price: "$45", image: product1 },
+  { name: "Golden Cartridge", category: "Vape", menuCategory: "Vapes", type: "Hybrid", thc: "89%", price: "$55", image: product2 },
+  { name: "Green Apple Gummies", category: "Edible", menuCategory: "Edibles", type: "Sativa", thc: "10mg", price: "$25", image: product3 },
+  { name: "King Size Pre-Roll", category: "Pre-Roll", menuCategory: "Pre-Rolls", type: "Indica", thc: "28%", price: "$15", image: product4 },
 ];
 
 const ShopCollection = () => {
   return (
-    <section className="py-24 bg-secondary/20">
+    <section id="shop" className="py-24 bg-secondary/20">
       <div className="max-w-7xl mx-auto px-6">
         {/* Header */}
         <ScrollReveal>
@@ -26,7 +26,7 @@ const ShopCollection = () => {
                 Shop Our Collection
               </h2>
             </div>
-            <a href="#menu" className="text-primary text-sm uppercase tracking-widest font-medium hover:opacity-80 transition-opacity border-b border-primary/40 pb-0.5" style={{ fontFamily: "var(--font-display)" }}>
+            <a href="/menu" className="text-primary text-sm uppercase tracking-widest font-medium hover:opacity-80 transition-opacity border-b border-primary/40 pb-0.5" style={{ fontFamily: "var(--font-display)" }}>
               View All →
             </a>
           </div>
@@ -36,7 +36,7 @@ const ShopCollection = () => {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {products.map((product, i) => (
             <ScrollReveal key={product.name} delay={i * 0.1}>
-              <a href="#" className="group bg-card rounded-lg overflow-hidden border border-secondary/50 hover:border-primary/30 transition-colors duration-300 block">
+              <a href={`/menu?category=${product.menuCategory}`} className="group bg-card rounded-lg overflow-hidden border border-secondary/50 hover:border-primary/30 transition-colors duration-300 block">
                 <div className="relative aspect-square overflow-hidden">
                   <img src={product.image} alt={product.name} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
                   <span className="absolute top-3 left-3 bg-primary/90 text-primary-foreground text-[10px] uppercase tracking-widest font-semibold px-3 py-1 rounded-full">

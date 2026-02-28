@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { Search, Filter, ArrowLeft, Leaf, Flame } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import Navbar from "@/components/Navbar";
@@ -27,9 +27,10 @@ const CATEGORIES = ["All", "Flower", "Vapes", "Edibles", "Pre-Rolls", "Concentra
 const STRAIN_FILTERS = ["All", "Indica", "Sativa", "Hybrid", "CBD"];
 
 const Menu = () => {
+  const [searchParams] = useSearchParams();
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
-  const [activeCategory, setActiveCategory] = useState("All");
+  const [activeCategory, setActiveCategory] = useState(searchParams.get("category") || "All");
   const [activeStrain, setActiveStrain] = useState("All");
   const [search, setSearch] = useState("");
 
