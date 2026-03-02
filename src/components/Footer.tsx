@@ -1,4 +1,4 @@
-import { MapPin, Phone, Clock, Mail } from "lucide-react";
+import { MapPin, Phone, Clock, Mail, Truck } from "lucide-react";
 import Logo from "./Logo";
 import SocialIcons from "./SocialIcons";
 
@@ -13,7 +13,7 @@ const Footer = () => {
               <Logo />
             </div>
             <p className="text-muted-foreground text-sm leading-relaxed">
-              Recreational & Medical Dispensaries in Michigan. Craft-quality cannabis, cultivated with care and passion.
+              Cannabis delivery marketplace for New Buffalo, Michigan. 15 dispensaries, 227+ products, one platform.
             </p>
             <SocialIcons />
           </div>
@@ -28,10 +28,10 @@ const Footer = () => {
             </h4>
             <ul className="space-y-3 text-muted-foreground text-sm">
               {[
-                { label: "Menu", href: "#menu" },
+                { label: "Menu", href: "/menu" },
+                { label: "Delivery", href: "/delivery" },
                 { label: "Shop", href: "#shop" },
                 { label: "About", href: "#about" },
-                { label: "Visit Us", href: "#locations" },
               ].map((link) => (
                 <li key={link.label}>
                   <a href={link.href} className="hover:text-primary transition-colors">
@@ -42,37 +42,30 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* Locations */}
+          {/* Service Area */}
           <div id="locations">
             <h4
               className="text-foreground text-sm font-semibold uppercase tracking-widest mb-4"
               style={{ fontFamily: "var(--font-display)" }}
             >
-              Locations
+              Service Area
             </h4>
             <ul className="space-y-5 text-muted-foreground text-sm">
-              {/* Hadley */}
               <li>
-                <p className="text-foreground font-semibold text-xs uppercase tracking-wider mb-1" style={{ fontFamily: "var(--font-display)" }}>Hadley</p>
                 <div className="flex items-start gap-2">
                   <MapPin className="w-4 h-4 mt-0.5 text-primary shrink-0" />
-                  <span>457 Russell St<br />Hadley, MI 01035</span>
+                  <span>New Buffalo, MI 49117<br />& surrounding areas</span>
                 </div>
-                <p className="text-xs text-primary mt-1 ml-6">Med & Rec</p>
               </li>
-              {/* Bernardston */}
               <li>
-                <p className="text-foreground font-semibold text-xs uppercase tracking-wider mb-1" style={{ fontFamily: "var(--font-display)" }}>Bernardston</p>
                 <div className="flex items-start gap-2">
-                  <MapPin className="w-4 h-4 mt-0.5 text-primary shrink-0" />
-                  <span>87 Northfield Rd<br />Bernardston, MI 01337</span>
+                  <Truck className="w-4 h-4 mt-0.5 text-primary shrink-0" />
+                  <span>15 licensed dispensaries<br />227+ real products</span>
                 </div>
-                <p className="text-xs text-primary mt-1 ml-6">Rec</p>
               </li>
-              {/* Hours */}
               <li className="flex items-start gap-2">
                 <Clock className="w-4 h-4 mt-0.5 text-primary shrink-0" />
-                <span>Mon – Sun: 10AM – 8PM</span>
+                <span>Delivery: 9 AM – 9 PM daily</span>
               </li>
             </ul>
           </div>
@@ -88,16 +81,16 @@ const Footer = () => {
             <ul className="space-y-3 text-muted-foreground text-sm">
               <li className="flex items-start gap-2">
                 <Mail className="w-4 h-4 mt-0.5 text-primary shrink-0" />
-                <span>info@theheirloomcollective.us</span>
+                <span>info@93petro.com</span>
               </li>
             </ul>
             <div className="mt-6">
               <a
-                href="#menu"
+                href="/delivery"
                 className="inline-block bg-primary text-primary-foreground px-6 py-2.5 text-xs font-semibold uppercase tracking-widest rounded hover:opacity-90 transition-opacity"
                 style={{ fontFamily: "var(--font-display)" }}
               >
-                Shop Now
+                Order Now
               </a>
             </div>
           </div>
@@ -106,7 +99,7 @@ const Footer = () => {
         {/* Bottom bar */}
         <div className="mt-16 pt-8 border-t border-secondary/50 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-muted-foreground text-xs">
-            © {new Date().getFullYear()} The Heirloom Collective. All rights reserved.
+            &copy; {new Date().getFullYear()} 93 Petro. All rights reserved. Michigan licensed delivery.
           </p>
           <div className="flex gap-6 text-muted-foreground text-xs">
             <a href="#" className="hover:text-primary transition-colors">Privacy Policy</a>

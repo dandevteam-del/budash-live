@@ -10,9 +10,9 @@ const AboutSection = () => {
         </ScrollReveal>
         <ScrollReveal delay={0.1}>
           <p className="text-muted-foreground text-lg leading-relaxed max-w-3xl mx-auto mb-6">
-            In our state-of-the-art facility, The Heirloom Collective combines world-class genetics with an incredibly 
-            talented cultivation and processing team. Our innovative cultivation technique does not use foliar or pesticides — 
-            we focus on optimal climate and microbial root-environment to maintain plant health naturally.
+            93 Petro brings together the best dispensaries in New Buffalo, Michigan into one seamless delivery platform.
+            Browse real menus with real prices from 15 licensed dispensaries — flower, edibles, concentrates, vapes,
+            and more — all delivered to your door.
           </p>
         </ScrollReveal>
         <ScrollReveal delay={0.2}>
@@ -23,9 +23,9 @@ const AboutSection = () => {
         </ScrollReveal>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 mt-16">
           {[
-            { value: "100%", label: "Lab Tested" },
-            { value: "Local", label: "Craft Growers" },
-            { value: "Daily", label: "Fresh Selection" },
+            { value: "15", label: "Dispensaries" },
+            { value: "227+", label: "Products" },
+            { value: "21+", label: "Age Verified" },
           ].map((stat, i) => (
             <ScrollReveal key={stat.label} delay={0.3 + i * 0.1}>
               <div className="text-center">

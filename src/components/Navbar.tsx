@@ -5,26 +5,33 @@ import Logo from "./Logo";
 
 const locations = [
   {
-    name: "The Heirloom Collective Medical Marijuana Dispensary Hadley",
-    shortName: "Hadley",
-    address: "457 Russell St",
-    city: "Hadley, MI 01035",
-    types: ["Med", "Rec"],
+    name: "The Bloomery",
+    shortName: "Bloomery",
+    address: "New Buffalo, MI 49117",
+    city: "New Buffalo, MI",
+    types: ["Rec"],
   },
   {
-    name: "The Heirloom Collective Weed Dispensary Bernardston",
-    shortName: "Bernardston",
-    address: "87 Northfield Rd",
-    city: "Bernardston, MI 01337",
+    name: "Jars Cannabis",
+    shortName: "Jars",
+    address: "15600 Red Arrow Hwy",
+    city: "New Buffalo, MI 49117",
     types: ["Rec"],
+  },
+  {
+    name: "Pinnacle Emporium",
+    shortName: "Pinnacle",
+    address: "16906 Red Arrow Hwy",
+    city: "New Buffalo, MI 49117",
+    types: ["Med", "Rec"],
   },
 ];
 
 const navLinks = [
   { label: "Menu", href: "/menu" },
+  { label: "Delivery", href: "/delivery" },
   { label: "Shop", href: "#shop" },
   { label: "About", href: "#about" },
-  { label: "Visit Us", href: "#locations" },
 ];
 
 const Navbar = () => {

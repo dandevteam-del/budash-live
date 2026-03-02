@@ -24,10 +24,10 @@ const BestDispensary = () => {
               ))}
             </div>
             <h2 className="text-foreground text-3xl sm:text-5xl font-bold uppercase tracking-wide mb-6 leading-tight" style={{ fontFamily: "var(--font-display)" }}>
-              The Heirloom Collective is the<br /><span className="text-primary">Best Dispensary in Michigan</span>
+              New Buffalo's<br /><span className="text-primary">Best Cannabis Delivery</span>
             </h2>
             <p className="text-muted-foreground text-lg max-w-2xl mx-auto leading-relaxed">
-              Voted by the community and recognized for our commitment to quality, service, and the finest cannabis products in the state. Serving Hadley & Bernardston.
+              Browse menus from 15 dispensaries in one place. Compare prices, find deals, and get premium cannabis delivered to your door in New Buffalo, MI.
             </p>
           </div>
         </ScrollReveal>
