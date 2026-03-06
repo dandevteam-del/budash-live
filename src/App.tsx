@@ -16,6 +16,9 @@ import Login from "./pages/auth/Login";
 import Signup from "./pages/auth/Signup";
 import DashboardShell from "./components/dashboard/DashboardShell";
 import DashboardOverview from "./pages/dashboard/DashboardOverview";
+import CategoryCityPage from "./pages/category/CategoryCityPage";
+import StrainPage from "./pages/strains/StrainPage";
+import PriceComparison from "./pages/compare/PriceComparison";
 
 const queryClient = new QueryClient();
 
@@ -36,6 +39,9 @@ const App = () => (
             <Route path="/search" element={<SearchPage />} />
             <Route path="/deals" element={<DealsPage />} />
             <Route path="/deals/:city" element={<DealsPage />} />
+            <Route path="/category/:category/:city" element={<CategoryCityPage />} />
+            <Route path="/strains/:slug" element={<StrainPage />} />
+            <Route path="/compare/:city" element={<PriceComparison />} />
 
             {/* Auth routes */}
             <Route path="/login" element={<Login />} />
