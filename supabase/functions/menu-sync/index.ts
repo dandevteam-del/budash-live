@@ -420,8 +420,127 @@ Deno.serve(async (req) => {
         { headers: { ...corsHeaders, "Content-Type": "application/json" } });
     }
 
+    // ── PUBLIC PREFILL ──
+    // Import products for an unclaimed/new dispensary from a provided payload
+    // Products are created with approval_status='pending_review' and source_type='public_prefill'
+    if (action === "public_prefill") {
+      if (!dispensary_id) {
+        return new Response(JSON.stringify({ success: false, error: "dispensary_id required" }),
+          { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+      }
+
+      const items: Array<{
+        name: string;
+        category?: string;
+        brand?: string;
+        strain_type?: string;
+        thc_percentage?: number;
+        cbd_percentage?: number;
+        weight?: string;
+        price: number;
+        sale_price?: number;
+        description?: string;
+        image_url?: string;
+        external_source_id?: string;
+      }> = body.products || [];
+
+      if (items.length === 0) {
+        return new Response(JSON.stringify({ success: false, error: "No products provided" }),
+          { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+      }
+
+      let inserted = 0;
+      const prefillErrors: string[] = [];
+      const now = new Date().toISOString();
+
+      for (const item of items) {
+        if (!item.name || !item.price) {
+          prefillErrors.push(`Skipped: missing name or price`);
+          continue;
+        }
+
+        const category = await normalizeCategory(supabase, item.category || "");
+        const slug = slugify(`${item.name}-${item.weight || ""}-${dispensary_id.slice(0, 8)}`);
+
+        const row = {
+          dispensary_id,
+          external_source_id: item.external_source_id || `prefill-${slugify(item.name)}-${Date.now()}`,
+          name: item.name,
+          normalized_name: item.name.toLowerCase().trim(),
+          category,
+          brand: item.brand || null,
+          strain_type: item.strain_type || null,
+          thc_percentage: item.thc_percentage || null,
+          cbd_percentage: item.cbd_percentage || null,
+          weight: item.weight || null,
+          price: item.price,
+          sale_price: item.sale_price && item.sale_price > 0 ? item.sale_price : null,
+          stock_quantity: 0,
+          in_stock: true,
+          image_url: item.image_url || null,
+          description: item.description || null,
+          slug,
+          source_type: "public_prefill",
+          approval_status: "pending_review",
+          last_synced_at: now,
+        };
+
+        const { error: iErr } = await supabase.from("products").insert(row);
+        if (iErr) {
+          prefillErrors.push(`${item.name}: ${iErr.message}`);
+        } else {
+          inserted++;
+        }
+      }
+
+      // Log the prefill
+      await supabase.from("menu_sync_logs").insert({
+        dispensary_id,
+        source_type: "public_prefill",
+        sync_status: prefillErrors.length === 0 ? "success" : (inserted > 0 ? "partial" : "error"),
+        records_processed: inserted,
+        errors_json: prefillErrors.length > 0 ? prefillErrors : null,
+      });
+
+      console.log(`[Menu Sync] Public prefill for ${dispensary_id}: ${inserted} products, ${prefillErrors.length} errors`);
+
+      return new Response(
+        JSON.stringify({
+          success: true,
+          products_inserted: inserted,
+          products_total: items.length,
+          errors: prefillErrors,
+          approval_status: "pending_review",
+        }),
+        { headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      );
+    }
+
+    // ── APPROVE / REJECT PREFILLED PRODUCTS ──
+    if (action === "approve_products" || action === "reject_products") {
+      const productIds: string[] = body.product_ids || [];
+      if (productIds.length === 0) {
+        return new Response(JSON.stringify({ success: false, error: "product_ids required" }),
+          { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+      }
+
+      const newStatus = action === "approve_products" ? "approved" : "rejected";
+
+      const { error, count } = await supabase
+        .from("products")
+        .update({ approval_status: newStatus, updated_at: new Date().toISOString() })
+        .in("id", productIds);
+
+      if (error) throw error;
+
+      return new Response(
+        JSON.stringify({ success: true, updated: count || productIds.length, new_status: newStatus }),
+        { headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      );
+    }
+
     return new Response(
-      JSON.stringify({ success: false, error: "Unknown action. Use: sync, test_connection, check_staleness, log_sync, get_status" }),
+      JSON.stringify({ success: false, error: "Unknown action. Use: sync, test_connection, public_prefill, approve_products, reject_products, check_staleness, log_sync, get_status" }),
       { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
     );
   } catch (e) {
