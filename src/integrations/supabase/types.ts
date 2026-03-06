@@ -455,6 +455,129 @@ export type Database = {
           },
         ]
       }
+      order_items: {
+        Row: {
+          created_at: string
+          id: string
+          order_id: string
+          product_id: string | null
+          product_name: string
+          quantity: number
+          unit_price: number
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          order_id: string
+          product_id?: string | null
+          product_name: string
+          quantity?: number
+          unit_price?: number
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          order_id?: string
+          product_id?: string | null
+          product_name?: string
+          quantity?: number
+          unit_price?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "order_items_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      order_status_history: {
+        Row: {
+          created_at: string
+          id: string
+          order_id: string
+          status: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          order_id: string
+          status: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          order_id?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "order_status_history_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      orders: {
+        Row: {
+          created_at: string
+          customer_email: string | null
+          customer_name: string | null
+          customer_phone: string | null
+          dispensary_id: string
+          fulfillment_type: string
+          id: string
+          notes: string | null
+          platform_fee: number
+          status: string
+          subtotal: number
+          total: number
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          customer_email?: string | null
+          customer_name?: string | null
+          customer_phone?: string | null
+          dispensary_id: string
+          fulfillment_type?: string
+          id?: string
+          notes?: string | null
+          platform_fee?: number
+          status?: string
+          subtotal?: number
+          total?: number
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          customer_email?: string | null
+          customer_name?: string | null
+          customer_phone?: string | null
+          dispensary_id?: string
+          fulfillment_type?: string
+          id?: string
+          notes?: string | null
+          platform_fee?: number
+          status?: string
+          subtotal?: number
+          total?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "orders_dispensary_id_fkey"
+            columns: ["dispensary_id"]
+            isOneToOne: false
+            referencedRelation: "dispensaries"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       price_snapshots: {
         Row: {
           captured_at: string
@@ -727,6 +850,53 @@ export type Database = {
         }
         Relationships: []
       }
+      staffing_requests: {
+        Row: {
+          budget_per_shift: number | null
+          created_at: string
+          dispensary_id: string
+          id: string
+          notes: string | null
+          shift_date: string
+          shifts_needed: number
+          status: string
+          updated_at: string
+          worker_type: string
+        }
+        Insert: {
+          budget_per_shift?: number | null
+          created_at?: string
+          dispensary_id: string
+          id?: string
+          notes?: string | null
+          shift_date: string
+          shifts_needed?: number
+          status?: string
+          updated_at?: string
+          worker_type: string
+        }
+        Update: {
+          budget_per_shift?: number | null
+          created_at?: string
+          dispensary_id?: string
+          id?: string
+          notes?: string | null
+          shift_date?: string
+          shifts_needed?: number
+          status?: string
+          updated_at?: string
+          worker_type?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "staffing_requests_dispensary_id_fkey"
+            columns: ["dispensary_id"]
+            isOneToOne: false
+            referencedRelation: "dispensaries"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       strains: {
         Row: {
           aliases_json: Json | null
@@ -778,6 +948,47 @@ export type Database = {
         }
         Relationships: []
       }
+      subscriptions: {
+        Row: {
+          created_at: string
+          id: string
+          merchant_account_id: string
+          period_end: string | null
+          period_start: string | null
+          plan: string
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          merchant_account_id: string
+          period_end?: string | null
+          period_start?: string | null
+          plan?: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          merchant_account_id?: string
+          period_end?: string | null
+          period_start?: string | null
+          plan?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "subscriptions_merchant_account_id_fkey"
+            columns: ["merchant_account_id"]
+            isOneToOne: false
+            referencedRelation: "merchant_accounts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       user_roles: {
         Row: {
           id: string
@@ -793,6 +1004,51 @@ export type Database = {
           id?: string
           role?: Database["public"]["Enums"]["app_role"]
           user_id?: string
+        }
+        Relationships: []
+      }
+      workers: {
+        Row: {
+          availability_json: Json | null
+          bio: string | null
+          certifications: string[] | null
+          created_at: string
+          email: string
+          id: string
+          name: string
+          phone: string | null
+          status: string
+          updated_at: string
+          user_id: string | null
+          worker_types: string[] | null
+        }
+        Insert: {
+          availability_json?: Json | null
+          bio?: string | null
+          certifications?: string[] | null
+          created_at?: string
+          email: string
+          id?: string
+          name: string
+          phone?: string | null
+          status?: string
+          updated_at?: string
+          user_id?: string | null
+          worker_types?: string[] | null
+        }
+        Update: {
+          availability_json?: Json | null
+          bio?: string | null
+          certifications?: string[] | null
+          created_at?: string
+          email?: string
+          id?: string
+          name?: string
+          phone?: string | null
+          status?: string
+          updated_at?: string
+          user_id?: string | null
+          worker_types?: string[] | null
         }
         Relationships: []
       }
