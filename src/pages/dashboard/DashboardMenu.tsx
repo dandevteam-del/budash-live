@@ -2,9 +2,10 @@ import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { Plus, Trash2, Pencil, Upload, Package } from "lucide-react";
+import { Plus, Trash2, Pencil, Upload, Package, Plug } from "lucide-react";
 import { useState } from "react";
 import CSVMenuUpload from "@/components/dashboard/CSVMenuUpload";
+import POSIntegrationPanel from "@/components/dashboard/POSIntegrationPanel";
 import ProductEditForm from "@/components/dashboard/ProductEditForm";
 
 const DashboardMenu = () => {
