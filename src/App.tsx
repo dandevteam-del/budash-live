@@ -3,29 +3,56 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { HelmetProvider } from "react-helmet-async";
 import Index from "./pages/Index";
 import Menu from "./pages/Menu";
 import Delivery from "./pages/Delivery";
 import NotFound from "./pages/NotFound";
+import CityPage from "./pages/dispensaries/CityPage";
+import DispensaryProfile from "./pages/dispensaries/DispensaryProfile";
+import SearchPage from "./pages/search/SearchPage";
+import DealsPage from "./pages/deals/DealsPage";
+import Login from "./pages/auth/Login";
+import Signup from "./pages/auth/Signup";
+import DashboardShell from "./components/dashboard/DashboardShell";
+import DashboardOverview from "./pages/dashboard/DashboardOverview";
 
 const queryClient = new QueryClient();
 
 const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Index />} />
-          <Route path="/menu" element={<Menu />} />
-          <Route path="/delivery" element={<Delivery />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </BrowserRouter>
-    </TooltipProvider>
-  </QueryClientProvider>
+  <HelmetProvider>
+    <QueryClientProvider client={queryClient}>
+      <TooltipProvider>
+        <Toaster />
+        <Sonner />
+        <BrowserRouter>
+          <Routes>
+            {/* Consumer routes */}
+            <Route path="/" element={<Index />} />
+            <Route path="/menu" element={<Menu />} />
+            <Route path="/delivery" element={<Delivery />} />
+            <Route path="/dispensaries/:city" element={<CityPage />} />
+            <Route path="/dispensary/:slug" element={<DispensaryProfile />} />
+            <Route path="/search" element={<SearchPage />} />
+            <Route path="/deals" element={<DealsPage />} />
+            <Route path="/deals/:city" element={<DealsPage />} />
+
+            {/* Auth routes */}
+            <Route path="/login" element={<Login />} />
+            <Route path="/signup" element={<Signup />} />
+
+            {/* Dashboard routes */}
+            <Route path="/dashboard" element={<DashboardShell />}>
+              <Route index element={<DashboardOverview />} />
+            </Route>
+
+            {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </BrowserRouter>
+      </TooltipProvider>
+    </QueryClientProvider>
+  </HelmetProvider>
 );
 
 export default App;

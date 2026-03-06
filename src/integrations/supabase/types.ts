@@ -14,63 +14,785 @@ export type Database = {
   }
   public: {
     Tables: {
+      brands: {
+        Row: {
+          created_at: string
+          description: string | null
+          id: string
+          logo_url: string | null
+          name: string
+          slug: string
+          website: string | null
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          logo_url?: string | null
+          name: string
+          slug: string
+          website?: string | null
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          logo_url?: string | null
+          name?: string
+          slug?: string
+          website?: string | null
+        }
+        Relationships: []
+      }
+      categories: {
+        Row: {
+          created_at: string
+          description: string | null
+          icon: string | null
+          id: string
+          name: string
+          parent_id: string | null
+          slug: string
+          sort_order: number | null
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          icon?: string | null
+          id?: string
+          name: string
+          parent_id?: string | null
+          slug: string
+          sort_order?: number | null
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          icon?: string | null
+          id?: string
+          name?: string
+          parent_id?: string | null
+          slug?: string
+          sort_order?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "categories_parent_id_fkey"
+            columns: ["parent_id"]
+            isOneToOne: false
+            referencedRelation: "categories"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      deals: {
+        Row: {
+          active: boolean
+          created_at: string
+          deal_type: string | null
+          description: string | null
+          discount_amount: number | null
+          discount_percent: number | null
+          dispensary_id: string
+          end_date: string | null
+          featured: boolean
+          id: string
+          image_url: string | null
+          promo_code: string | null
+          seo_description: string | null
+          seo_title: string | null
+          slug: string
+          start_date: string | null
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          active?: boolean
+          created_at?: string
+          deal_type?: string | null
+          description?: string | null
+          discount_amount?: number | null
+          discount_percent?: number | null
+          dispensary_id: string
+          end_date?: string | null
+          featured?: boolean
+          id?: string
+          image_url?: string | null
+          promo_code?: string | null
+          seo_description?: string | null
+          seo_title?: string | null
+          slug: string
+          start_date?: string | null
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          active?: boolean
+          created_at?: string
+          deal_type?: string | null
+          description?: string | null
+          discount_amount?: number | null
+          discount_percent?: number | null
+          dispensary_id?: string
+          end_date?: string | null
+          featured?: boolean
+          id?: string
+          image_url?: string | null
+          promo_code?: string | null
+          seo_description?: string | null
+          seo_title?: string | null
+          slug?: string
+          start_date?: string | null
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "deals_dispensary_id_fkey"
+            columns: ["dispensary_id"]
+            isOneToOne: false
+            referencedRelation: "dispensaries"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      dispensaries: {
+        Row: {
+          address_1: string | null
+          address_2: string | null
+          canonical_url: string | null
+          city: string
+          claimed: boolean
+          cover_image_url: string | null
+          created_at: string
+          delivery_available: boolean
+          delivery_fee: number | null
+          delivery_time: string | null
+          description: string | null
+          email: string | null
+          featured: boolean
+          free_delivery_min: number | null
+          hero_image_url: string | null
+          hours_json: Json | null
+          id: string
+          latitude: number | null
+          legal_name: string | null
+          license_number: string | null
+          logo_url: string | null
+          longitude: number | null
+          medical_available: boolean
+          name: string
+          phone: string | null
+          pickup_available: boolean
+          postal_code: string | null
+          rating: number | null
+          recreational_available: boolean
+          review_count: number | null
+          seo_description: string | null
+          seo_title: string | null
+          short_description: string | null
+          slug: string
+          state: string
+          status: string
+          updated_at: string
+          verification_status: string
+          website: string | null
+        }
+        Insert: {
+          address_1?: string | null
+          address_2?: string | null
+          canonical_url?: string | null
+          city: string
+          claimed?: boolean
+          cover_image_url?: string | null
+          created_at?: string
+          delivery_available?: boolean
+          delivery_fee?: number | null
+          delivery_time?: string | null
+          description?: string | null
+          email?: string | null
+          featured?: boolean
+          free_delivery_min?: number | null
+          hero_image_url?: string | null
+          hours_json?: Json | null
+          id?: string
+          latitude?: number | null
+          legal_name?: string | null
+          license_number?: string | null
+          logo_url?: string | null
+          longitude?: number | null
+          medical_available?: boolean
+          name: string
+          phone?: string | null
+          pickup_available?: boolean
+          postal_code?: string | null
+          rating?: number | null
+          recreational_available?: boolean
+          review_count?: number | null
+          seo_description?: string | null
+          seo_title?: string | null
+          short_description?: string | null
+          slug: string
+          state?: string
+          status?: string
+          updated_at?: string
+          verification_status?: string
+          website?: string | null
+        }
+        Update: {
+          address_1?: string | null
+          address_2?: string | null
+          canonical_url?: string | null
+          city?: string
+          claimed?: boolean
+          cover_image_url?: string | null
+          created_at?: string
+          delivery_available?: boolean
+          delivery_fee?: number | null
+          delivery_time?: string | null
+          description?: string | null
+          email?: string | null
+          featured?: boolean
+          free_delivery_min?: number | null
+          hero_image_url?: string | null
+          hours_json?: Json | null
+          id?: string
+          latitude?: number | null
+          legal_name?: string | null
+          license_number?: string | null
+          logo_url?: string | null
+          longitude?: number | null
+          medical_available?: boolean
+          name?: string
+          phone?: string | null
+          pickup_available?: boolean
+          postal_code?: string | null
+          rating?: number | null
+          recreational_available?: boolean
+          review_count?: number | null
+          seo_description?: string | null
+          seo_title?: string | null
+          short_description?: string | null
+          slug?: string
+          state?: string
+          status?: string
+          updated_at?: string
+          verification_status?: string
+          website?: string | null
+        }
+        Relationships: []
+      }
+      leads: {
+        Row: {
+          campaign: string | null
+          created_at: string
+          dispensary_id: string | null
+          email: string | null
+          id: string
+          payload_json: Json | null
+          phone: string | null
+          source: string | null
+          status: string
+        }
+        Insert: {
+          campaign?: string | null
+          created_at?: string
+          dispensary_id?: string | null
+          email?: string | null
+          id?: string
+          payload_json?: Json | null
+          phone?: string | null
+          source?: string | null
+          status?: string
+        }
+        Update: {
+          campaign?: string | null
+          created_at?: string
+          dispensary_id?: string | null
+          email?: string | null
+          id?: string
+          payload_json?: Json | null
+          phone?: string | null
+          source?: string | null
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "leads_dispensary_id_fkey"
+            columns: ["dispensary_id"]
+            isOneToOne: false
+            referencedRelation: "dispensaries"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      menu_sync_logs: {
+        Row: {
+          dispensary_id: string
+          errors_json: Json | null
+          id: string
+          records_processed: number | null
+          source_type: string | null
+          sync_status: string
+          synced_at: string
+        }
+        Insert: {
+          dispensary_id: string
+          errors_json?: Json | null
+          id?: string
+          records_processed?: number | null
+          source_type?: string | null
+          sync_status?: string
+          synced_at?: string
+        }
+        Update: {
+          dispensary_id?: string
+          errors_json?: Json | null
+          id?: string
+          records_processed?: number | null
+          source_type?: string | null
+          sync_status?: string
+          synced_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "menu_sync_logs_dispensary_id_fkey"
+            columns: ["dispensary_id"]
+            isOneToOne: false
+            referencedRelation: "dispensaries"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      merchant_accounts: {
+        Row: {
+          billing_status: string
+          created_at: string
+          dispensary_id: string
+          id: string
+          owner_user_id: string
+          permissions_json: Json | null
+          subscription_plan: string
+          updated_at: string
+        }
+        Insert: {
+          billing_status?: string
+          created_at?: string
+          dispensary_id: string
+          id?: string
+          owner_user_id: string
+          permissions_json?: Json | null
+          subscription_plan?: string
+          updated_at?: string
+        }
+        Update: {
+          billing_status?: string
+          created_at?: string
+          dispensary_id?: string
+          id?: string
+          owner_user_id?: string
+          permissions_json?: Json | null
+          subscription_plan?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "merchant_accounts_dispensary_id_fkey"
+            columns: ["dispensary_id"]
+            isOneToOne: false
+            referencedRelation: "dispensaries"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      onboarding_pipeline: {
+        Row: {
+          assigned_agent: string | null
+          contact_status: string
+          created_at: string
+          dispensary_id: string | null
+          id: string
+          market: string | null
+          next_action_at: string | null
+          notes: string | null
+          outreach_status: string
+          prospect_name: string
+          updated_at: string
+        }
+        Insert: {
+          assigned_agent?: string | null
+          contact_status?: string
+          created_at?: string
+          dispensary_id?: string | null
+          id?: string
+          market?: string | null
+          next_action_at?: string | null
+          notes?: string | null
+          outreach_status?: string
+          prospect_name: string
+          updated_at?: string
+        }
+        Update: {
+          assigned_agent?: string | null
+          contact_status?: string
+          created_at?: string
+          dispensary_id?: string | null
+          id?: string
+          market?: string | null
+          next_action_at?: string | null
+          notes?: string | null
+          outreach_status?: string
+          prospect_name?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "onboarding_pipeline_dispensary_id_fkey"
+            columns: ["dispensary_id"]
+            isOneToOne: false
+            referencedRelation: "dispensaries"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      price_snapshots: {
+        Row: {
+          captured_at: string
+          dispensary_id: string
+          id: string
+          price: number
+          product_id: string
+          sale_price: number | null
+        }
+        Insert: {
+          captured_at?: string
+          dispensary_id: string
+          id?: string
+          price: number
+          product_id: string
+          sale_price?: number | null
+        }
+        Update: {
+          captured_at?: string
+          dispensary_id?: string
+          id?: string
+          price?: number
+          product_id?: string
+          sale_price?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "price_snapshots_dispensary_id_fkey"
+            columns: ["dispensary_id"]
+            isOneToOne: false
+            referencedRelation: "dispensaries"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "price_snapshots_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       products: {
         Row: {
           brand: string | null
+          brand_id: string | null
           category: string
+          category_id: string | null
           cbd_percentage: number | null
+          compare_at_price: number | null
           created_at: string
           description: string | null
+          dispensary_id: string | null
+          effects_json: Json | null
+          external_source_id: string | null
           featured: boolean
           id: string
           image_url: string | null
           in_stock: boolean
+          last_synced_at: string | null
           name: string
+          normalized_name: string | null
           price: number
+          sale_price: number | null
+          slug: string | null
           stock_quantity: number
+          strain_id: string | null
           strain_type: string | null
           subcategory: string | null
+          tags_json: Json | null
           thc_percentage: number | null
           updated_at: string
           weight: string | null
         }
         Insert: {
           brand?: string | null
+          brand_id?: string | null
           category?: string
+          category_id?: string | null
           cbd_percentage?: number | null
+          compare_at_price?: number | null
           created_at?: string
           description?: string | null
+          dispensary_id?: string | null
+          effects_json?: Json | null
+          external_source_id?: string | null
           featured?: boolean
           id?: string
           image_url?: string | null
           in_stock?: boolean
+          last_synced_at?: string | null
           name: string
+          normalized_name?: string | null
           price: number
+          sale_price?: number | null
+          slug?: string | null
           stock_quantity?: number
+          strain_id?: string | null
           strain_type?: string | null
           subcategory?: string | null
+          tags_json?: Json | null
           thc_percentage?: number | null
           updated_at?: string
           weight?: string | null
         }
         Update: {
           brand?: string | null
+          brand_id?: string | null
           category?: string
+          category_id?: string | null
           cbd_percentage?: number | null
+          compare_at_price?: number | null
           created_at?: string
           description?: string | null
+          dispensary_id?: string | null
+          effects_json?: Json | null
+          external_source_id?: string | null
           featured?: boolean
           id?: string
           image_url?: string | null
           in_stock?: boolean
+          last_synced_at?: string | null
           name?: string
+          normalized_name?: string | null
           price?: number
+          sale_price?: number | null
+          slug?: string | null
           stock_quantity?: number
+          strain_id?: string | null
           strain_type?: string | null
           subcategory?: string | null
+          tags_json?: Json | null
           thc_percentage?: number | null
           updated_at?: string
           weight?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "products_brand_id_fkey"
+            columns: ["brand_id"]
+            isOneToOne: false
+            referencedRelation: "brands"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "products_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "categories"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "products_dispensary_id_fkey"
+            columns: ["dispensary_id"]
+            isOneToOne: false
+            referencedRelation: "dispensaries"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "products_strain_id_fkey"
+            columns: ["strain_id"]
+            isOneToOne: false
+            referencedRelation: "strains"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      reviews: {
+        Row: {
+          created_at: string
+          dispensary_id: string
+          id: string
+          moderation_status: string
+          product_id: string | null
+          rating: number
+          review_text: string | null
+          title: string | null
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          dispensary_id: string
+          id?: string
+          moderation_status?: string
+          product_id?: string | null
+          rating: number
+          review_text?: string | null
+          title?: string | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          dispensary_id?: string
+          id?: string
+          moderation_status?: string
+          product_id?: string | null
+          rating?: number
+          review_text?: string | null
+          title?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "reviews_dispensary_id_fkey"
+            columns: ["dispensary_id"]
+            isOneToOne: false
+            referencedRelation: "dispensaries"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "reviews_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      seo_pages: {
+        Row: {
+          canonical_url: string | null
+          city: string | null
+          created_at: string
+          id: string
+          index_status: string
+          last_generated_at: string | null
+          meta_description: string | null
+          page_payload_json: Json | null
+          page_type: string
+          schema_json: Json | null
+          slug: string
+          state: string | null
+          target_keyword: string | null
+          title: string | null
+          updated_at: string
+        }
+        Insert: {
+          canonical_url?: string | null
+          city?: string | null
+          created_at?: string
+          id?: string
+          index_status?: string
+          last_generated_at?: string | null
+          meta_description?: string | null
+          page_payload_json?: Json | null
+          page_type: string
+          schema_json?: Json | null
+          slug: string
+          state?: string | null
+          target_keyword?: string | null
+          title?: string | null
+          updated_at?: string
+        }
+        Update: {
+          canonical_url?: string | null
+          city?: string | null
+          created_at?: string
+          id?: string
+          index_status?: string
+          last_generated_at?: string | null
+          meta_description?: string | null
+          page_payload_json?: Json | null
+          page_type?: string
+          schema_json?: Json | null
+          slug?: string
+          state?: string | null
+          target_keyword?: string | null
+          title?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      strains: {
+        Row: {
+          aliases_json: Json | null
+          cbd_avg: number | null
+          created_at: string
+          description: string | null
+          effects_json: Json | null
+          flavors_json: Json | null
+          id: string
+          lineage_json: Json | null
+          name: string
+          seo_description: string | null
+          seo_title: string | null
+          slug: string
+          thc_avg: number | null
+          type: string | null
+        }
+        Insert: {
+          aliases_json?: Json | null
+          cbd_avg?: number | null
+          created_at?: string
+          description?: string | null
+          effects_json?: Json | null
+          flavors_json?: Json | null
+          id?: string
+          lineage_json?: Json | null
+          name: string
+          seo_description?: string | null
+          seo_title?: string | null
+          slug: string
+          thc_avg?: number | null
+          type?: string | null
+        }
+        Update: {
+          aliases_json?: Json | null
+          cbd_avg?: number | null
+          created_at?: string
+          description?: string | null
+          effects_json?: Json | null
+          flavors_json?: Json | null
+          id?: string
+          lineage_json?: Json | null
+          name?: string
+          seo_description?: string | null
+          seo_title?: string | null
+          slug?: string
+          thc_avg?: number | null
+          type?: string | null
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
         }
         Relationships: []
       }
@@ -79,10 +801,16 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "moderator" | "merchant" | "user"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -209,6 +937,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "moderator", "merchant", "user"],
+    },
   },
 } as const
