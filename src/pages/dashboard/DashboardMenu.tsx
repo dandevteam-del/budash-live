@@ -12,6 +12,7 @@ const DashboardMenu = () => {
   const { user } = useAuth();
   const queryClient = useQueryClient();
   const [showCSV, setShowCSV] = useState(false);
+  const [showPOS, setShowPOS] = useState(false);
   const [editingProduct, setEditingProduct] = useState<any | null>(null);
   const [showAddForm, setShowAddForm] = useState(false);
   const [filterCategory, setFilterCategory] = useState<string>("all");
