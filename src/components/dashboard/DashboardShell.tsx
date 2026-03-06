@@ -10,6 +10,8 @@ import {
   BarChart3,
   Users,
   CreditCard,
+  ClipboardList,
+  UserCheck,
   LogOut,
 } from "lucide-react";
 
@@ -18,6 +20,8 @@ const navItems = [
   { label: "Listing", href: "/dashboard/listing", icon: Store },
   { label: "Menu", href: "/dashboard/menu", icon: ShoppingBag },
   { label: "Deals", href: "/dashboard/deals", icon: Tag },
+  { label: "Orders", href: "/dashboard/orders", icon: ClipboardList },
+  { label: "Staffing", href: "/dashboard/staffing", icon: UserCheck },
   { label: "Analytics", href: "/dashboard/analytics", icon: BarChart3 },
   { label: "Leads", href: "/dashboard/leads", icon: Users },
   { label: "Billing", href: "/dashboard/billing", icon: CreditCard },

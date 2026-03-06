@@ -5,6 +5,8 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import { lazy, Suspense } from "react";
+import { CartProvider } from "./components/CartContext";
+import Cart from "./components/Cart";
 
 // ── Consumer Pages ──────────────────────────────────────────────────────────
 import Index from "./pages/Index";
@@ -69,6 +71,8 @@ const App = () => (
       <TooltipProvider>
         <Toaster />
         <Sonner />
+        <CartProvider>
+        <Cart />
         <BrowserRouter>
           <Suspense fallback={<PageLoader />}>
             <Routes>
@@ -131,6 +135,7 @@ const App = () => (
             </Routes>
           </Suspense>
         </BrowserRouter>
+        </CartProvider>
       </TooltipProvider>
     </QueryClientProvider>
   </HelmetProvider>
