@@ -129,14 +129,25 @@ const DispensaryProfile = () => {
                 </div>
               </div>
 
-              {/* CTA */}
-              <Link
-                to={`/menu?dispensary=${d.slug}`}
-                className="bg-primary text-primary-foreground px-8 py-3 text-sm font-semibold uppercase tracking-widest rounded hover:opacity-90 transition-opacity shrink-0"
-                style={{ fontFamily: "var(--font-display)" }}
-              >
-                View Full Menu
-              </Link>
+              {/* CTAs */}
+              <div className="flex gap-3 shrink-0">
+                <Link
+                  to={`/menu?dispensary=${d.slug}`}
+                  className="bg-primary text-primary-foreground px-8 py-3 text-sm font-semibold uppercase tracking-widest rounded hover:opacity-90 transition-opacity"
+                  style={{ fontFamily: "var(--font-display)" }}
+                >
+                  View Full Menu
+                </Link>
+                {!d.claimed && (
+                  <Link
+                    to={`/claim/${d.slug}`}
+                    className="border border-primary text-primary px-6 py-3 text-sm font-semibold uppercase tracking-widest rounded hover:bg-primary/10 transition-colors"
+                    style={{ fontFamily: "var(--font-display)" }}
+                  >
+                    Claim Listing
+                  </Link>
+                )}
+              </div>
             </div>
           </div>
 

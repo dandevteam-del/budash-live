@@ -24,6 +24,7 @@ import DashboardLeads from "./pages/dashboard/DashboardLeads";
 import CategoryCityPage from "./pages/category/CategoryCityPage";
 import StrainPage from "./pages/strains/StrainPage";
 import PriceComparison from "./pages/compare/PriceComparison";
+import ClaimDispensary from "./pages/dispensaries/ClaimDispensary";
 
 const queryClient = new QueryClient();
 
@@ -47,6 +48,7 @@ const App = () => (
             <Route path="/category/:category/:city" element={<CategoryCityPage />} />
             <Route path="/strains/:slug" element={<StrainPage />} />
             <Route path="/compare/:city" element={<PriceComparison />} />
+            <Route path="/claim/:slug" element={<ClaimDispensary />} />
 
             {/* Auth routes */}
             <Route path="/login" element={<Login />} />
