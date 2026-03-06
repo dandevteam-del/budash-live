@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Montserrat:wght@300;400;500;600;700&display=swap');
 
 @layer base {
   :root {
@@ -46,7 +46,15 @@
     --sidebar-ring: 80 15% 65%;
 
     --font-display: 'Oswald', sans-serif;
-    --font-body: 'Inter', sans-serif;
+    --font-body: 'Montserrat', 'Inter', sans-serif;
+
+    /* Buddash brand tokens */
+    --buddash-blue: #2563EB;
+    --buddash-electric: #60A5FA;
+    --buddash-green: #10B981;
+    --buddash-dark: #0F172A;
+    --buddash-panel: #1E293B;
+    --buddash-border: rgba(96, 165, 250, 0.2);
 
     /* Zeus widget tokens */
     --zeus-gold: 43 90% 60%;

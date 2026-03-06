@@ -65,6 +65,14 @@ export default {
           text: "hsl(var(--zeus-text))",
           muted: "hsl(var(--zeus-muted))",
         },
+        buddash: {
+          blue: "#2563EB",
+          electric: "#60A5FA",
+          green: "#10B981",
+          dark: "#0F172A",
+          panel: "#1E293B",
+          border: "rgba(96, 165, 250, 0.2)",
+        },
       },
       borderRadius: {
         lg: "var(--radius)",
