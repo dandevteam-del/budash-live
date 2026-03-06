@@ -14,6 +14,203 @@ export type Database = {
   }
   public: {
     Tables: {
+      brands: {
+        Row: {
+          created_at: string
+          description: string | null
+          id: string
+          logo_url: string | null
+          name: string
+          slug: string
+          website: string | null
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          logo_url?: string | null
+          name: string
+          slug: string
+          website?: string | null
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          logo_url?: string | null
+          name?: string
+          slug?: string
+          website?: string | null
+        }
+        Relationships: []
+      }
+      categories: {
+        Row: {
+          created_at: string
+          description: string | null
+          icon: string | null
+          id: string
+          name: string
+          parent_id: string | null
+          slug: string
+          sort_order: number | null
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          icon?: string | null
+          id?: string
+          name: string
+          parent_id?: string | null
+          slug: string
+          sort_order?: number | null
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          icon?: string | null
+          id?: string
+          name?: string
+          parent_id?: string | null
+          slug?: string
+          sort_order?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "categories_parent_id_fkey"
+            columns: ["parent_id"]
+            isOneToOne: false
+            referencedRelation: "categories"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      dispensaries: {
+        Row: {
+          address_1: string | null
+          address_2: string | null
+          canonical_url: string | null
+          city: string
+          claimed: boolean
+          cover_image_url: string | null
+          created_at: string
+          delivery_available: boolean
+          delivery_fee: number | null
+          delivery_time: string | null
+          description: string | null
+          email: string | null
+          featured: boolean
+          free_delivery_min: number | null
+          hero_image_url: string | null
+          hours_json: Json | null
+          id: string
+          latitude: number | null
+          legal_name: string | null
+          license_number: string | null
+          logo_url: string | null
+          longitude: number | null
+          medical_available: boolean
+          name: string
+          phone: string | null
+          pickup_available: boolean
+          postal_code: string | null
+          rating: number | null
+          recreational_available: boolean
+          review_count: number | null
+          seo_description: string | null
+          seo_title: string | null
+          short_description: string | null
+          slug: string
+          state: string
+          status: string
+          updated_at: string
+          verification_status: string
+          website: string | null
+        }
+        Insert: {
+          address_1?: string | null
+          address_2?: string | null
+          canonical_url?: string | null
+          city: string
+          claimed?: boolean
+          cover_image_url?: string | null
+          created_at?: string
+          delivery_available?: boolean
+          delivery_fee?: number | null
+          delivery_time?: string | null
+          description?: string | null
+          email?: string | null
+          featured?: boolean
+          free_delivery_min?: number | null
+          hero_image_url?: string | null
+          hours_json?: Json | null
+          id?: string
+          latitude?: number | null
+          legal_name?: string | null
+          license_number?: string | null
+          logo_url?: string | null
+          longitude?: number | null
+          medical_available?: boolean
+          name: string
+          phone?: string | null
+          pickup_available?: boolean
+          postal_code?: string | null
+          rating?: number | null
+          recreational_available?: boolean
+          review_count?: number | null
+          seo_description?: string | null
+          seo_title?: string | null
+          short_description?: string | null
+          slug: string
+          state?: string
+          status?: string
+          updated_at?: string
+          verification_status?: string
+          website?: string | null
+        }
+        Update: {
+          address_1?: string | null
+          address_2?: string | null
+          canonical_url?: string | null
+          city?: string
+          claimed?: boolean
+          cover_image_url?: string | null
+          created_at?: string
+          delivery_available?: boolean
+          delivery_fee?: number | null
+          delivery_time?: string | null
+          description?: string | null
+          email?: string | null
+          featured?: boolean
+          free_delivery_min?: number | null
+          hero_image_url?: string | null
+          hours_json?: Json | null
+          id?: string
+          latitude?: number | null
+          legal_name?: string | null
+          license_number?: string | null
+          logo_url?: string | null
+          longitude?: number | null
+          medical_available?: boolean
+          name?: string
+          phone?: string | null
+          pickup_available?: boolean
+          postal_code?: string | null
+          rating?: number | null
+          recreational_available?: boolean
+          review_count?: number | null
+          seo_description?: string | null
+          seo_title?: string | null
+          short_description?: string | null
+          slug?: string
+          state?: string
+          status?: string
+          updated_at?: string
+          verification_status?: string
+          website?: string | null
+        }
+        Relationships: []
+      }
       products: {
         Row: {
           brand: string | null
@@ -71,6 +268,57 @@ export type Database = {
           thc_percentage?: number | null
           updated_at?: string
           weight?: string | null
+        }
+        Relationships: []
+      }
+      strains: {
+        Row: {
+          aliases_json: Json | null
+          cbd_avg: number | null
+          created_at: string
+          description: string | null
+          effects_json: Json | null
+          flavors_json: Json | null
+          id: string
+          lineage_json: Json | null
+          name: string
+          seo_description: string | null
+          seo_title: string | null
+          slug: string
+          thc_avg: number | null
+          type: string | null
+        }
+        Insert: {
+          aliases_json?: Json | null
+          cbd_avg?: number | null
+          created_at?: string
+          description?: string | null
+          effects_json?: Json | null
+          flavors_json?: Json | null
+          id?: string
+          lineage_json?: Json | null
+          name: string
+          seo_description?: string | null
+          seo_title?: string | null
+          slug: string
+          thc_avg?: number | null
+          type?: string | null
+        }
+        Update: {
+          aliases_json?: Json | null
+          cbd_avg?: number | null
+          created_at?: string
+          description?: string | null
+          effects_json?: Json | null
+          flavors_json?: Json | null
+          id?: string
+          lineage_json?: Json | null
+          name?: string
+          seo_description?: string | null
+          seo_title?: string | null
+          slug?: string
+          thc_avg?: number | null
+          type?: string | null
         }
         Relationships: []
       }
