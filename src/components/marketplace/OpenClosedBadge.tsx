@@ -6,10 +6,10 @@ interface OpenClosedBadgeProps {
 
 function isOpen(hoursJson?: Record<string, string> | null): boolean {
   if (!hoursJson) return false;
-  const days = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
+  const days = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
+  const shortDays = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
   const now = new Date();
-  const dayKey = days[now.getDay()];
-  const todayHours = hoursJson[dayKey];
+  const todayHours = hoursJson[days[now.getDay()]] || hoursJson[shortDays[now.getDay()]];
   if (!todayHours) return false;
 
   const match = todayHours.match(
