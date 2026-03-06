@@ -16,6 +16,11 @@ import Login from "./pages/auth/Login";
 import Signup from "./pages/auth/Signup";
 import DashboardShell from "./components/dashboard/DashboardShell";
 import DashboardOverview from "./pages/dashboard/DashboardOverview";
+import DashboardListing from "./pages/dashboard/DashboardListing";
+import DashboardMenu from "./pages/dashboard/DashboardMenu";
+import DashboardDeals from "./pages/dashboard/DashboardDeals";
+import DashboardAnalytics from "./pages/dashboard/DashboardAnalytics";
+import DashboardLeads from "./pages/dashboard/DashboardLeads";
 import CategoryCityPage from "./pages/category/CategoryCityPage";
 import StrainPage from "./pages/strains/StrainPage";
 import PriceComparison from "./pages/compare/PriceComparison";
@@ -50,6 +55,11 @@ const App = () => (
             {/* Dashboard routes */}
             <Route path="/dashboard" element={<DashboardShell />}>
               <Route index element={<DashboardOverview />} />
+              <Route path="listing" element={<DashboardListing />} />
+              <Route path="menu" element={<DashboardMenu />} />
+              <Route path="deals" element={<DashboardDeals />} />
+              <Route path="analytics" element={<DashboardAnalytics />} />
+              <Route path="leads" element={<DashboardLeads />} />
             </Route>
 
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
