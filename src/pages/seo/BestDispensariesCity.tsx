@@ -22,7 +22,7 @@ const BestDispensariesCity = () => {
     queryFn: async () => {
       const { data } = await supabase
         .from("dispensaries")
-        .select("id, name, slug, city, state, rating, review_count, description, services, address")
+        .select("id, name, slug, city, state, rating, review_count, description, address_1, recreational_available, medical_available, delivery_available")
         .ilike("city", `%${cityName}%`)
         .order("rating", { ascending: false })
         .limit(10);
