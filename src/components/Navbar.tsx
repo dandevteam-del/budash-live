@@ -1,7 +1,8 @@
 import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
-import { Menu, X, MapPin, ChevronDown } from "lucide-react";
+import { Menu, X, MapPin, ChevronDown, ShoppingCart } from "lucide-react";
 import Logo from "./Logo";
+import { useCart } from "./CartContext";
 
 const locations = [
   {
@@ -35,6 +36,7 @@ const navLinks = [
 ];
 
 const Navbar = () => {
+  const { itemCount, openCart } = useCart();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [locationOpen, setLocationOpen] = useState(false);
   const [visible, setVisible] = useState(true);
@@ -153,6 +155,20 @@ const Navbar = () => {
             </li>
           ))}
         </ul>
+
+        {/* Cart icon */}
+        <button
+          onClick={openCart}
+          className="relative p-2 text-muted-foreground hover:text-foreground transition-colors"
+          aria-label="Open cart"
+        >
+          <ShoppingCart className="w-5 h-5" />
+          {itemCount > 0 && (
+            <span className="absolute -top-0.5 -right-0.5 w-4 h-4 bg-primary text-primary-foreground text-[10px] font-bold rounded-full flex items-center justify-center">
+              {itemCount > 9 ? "9+" : itemCount}
+            </span>
+          )}
+        </button>
 
         {/* Order button */}
         <a

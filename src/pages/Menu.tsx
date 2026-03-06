@@ -4,6 +4,7 @@ import { Search, ArrowLeft, Leaf, Filter, Store } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SEOHead from "@/components/seo/SEOHead";
+import AddToCartButton from "@/components/AddToCartButton";
 import { useProducts, useCategories } from "@/hooks/useProducts";
 import { useDispensaries } from "@/hooks/useDispensaries";
 
@@ -149,6 +150,20 @@ const Menu = () => {
                       )}
                     </div>
                     {p.weight && (<p className="text-muted-foreground/60 text-[10px] uppercase tracking-widest mb-2">{p.weight}</p>)}
+                    {p.in_stock !== false && (
+                      <AddToCartButton
+                        item={{
+                          product_id: p.id,
+                          name: p.name,
+                          price: Number(p.sale_price || p.price),
+                          weight: p.weight || undefined,
+                          category: p.category || undefined,
+                          dispensary_id: p.dispensary_id,
+                          dispensary_name: activeDispensary?.name,
+                        }}
+                        className="w-full justify-center mt-2"
+                      />
+                    )}
                   </div>
                 </div>
               ))}
