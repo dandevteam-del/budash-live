@@ -55,6 +55,11 @@ const App = () => (
             {/* Dashboard routes */}
             <Route path="/dashboard" element={<DashboardShell />}>
               <Route index element={<DashboardOverview />} />
+              <Route path="listing" element={<DashboardListing />} />
+              <Route path="menu" element={<DashboardMenu />} />
+              <Route path="deals" element={<DashboardDeals />} />
+              <Route path="analytics" element={<DashboardAnalytics />} />
+              <Route path="leads" element={<DashboardLeads />} />
             </Route>
 
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
