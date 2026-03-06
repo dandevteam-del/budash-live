@@ -1,6 +1,7 @@
 type Msg = { role: "user" | "assistant"; content: string };
 
-const CHAT_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/budtender`;
+const ZEUS_API_URL = import.meta.env.VITE_ZEUS_API_URL || 'http://localhost:3000';
+const CHAT_URL = `${ZEUS_API_URL}/api/chat/stream`;
 
 export async function streamBudtender({
   messages,
@@ -17,9 +18,13 @@ export async function streamBudtender({
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
     },
-    body: JSON.stringify({ messages }),
+    body: JSON.stringify({
+      messages,
+      channel: 'web',
+      user_id: `web:buddash:${Date.now()}`,
+      metadata: { source: 'buddash_widget', dispensary_context: true },
+    }),
   });
 
   if (!resp.ok) {

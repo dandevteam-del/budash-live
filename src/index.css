@@ -15,7 +15,7 @@
     --popover: 220 10% 12%;
     --popover-foreground: 60 10% 90%;
 
-    --primary: 80 15% 65%;
+    --primary: 217 91% 60%;
     --primary-foreground: 220 10% 10%;
 
     --secondary: 220 8% 20%;
@@ -24,29 +24,33 @@
     --muted: 220 8% 22%;
     --muted-foreground: 60 5% 60%;
 
-    --accent: 80 15% 65%;
+    --accent: 217 91% 60%;
     --accent-foreground: 220 10% 10%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 60 10% 85%;
+    --border: 220 8% 28%;
     --input: 220 8% 25%;
-    --ring: 80 15% 65%;
+    --ring: 217 91% 60%;
 
     --radius: 0.5rem;
 
     --sidebar-background: 220 10% 10%;
     --sidebar-foreground: 60 10% 90%;
-    --sidebar-primary: 80 15% 65%;
+    --sidebar-primary: 217 91% 60%;
     --sidebar-primary-foreground: 220 10% 10%;
     --sidebar-accent: 220 8% 18%;
     --sidebar-accent-foreground: 60 10% 90%;
     --sidebar-border: 220 8% 20%;
-    --sidebar-ring: 80 15% 65%;
+    --sidebar-ring: 217 91% 60%;
 
     --font-display: 'Oswald', sans-serif;
     --font-body: 'Inter', sans-serif;
+
+    /* Buddash brand tokens */
+    --buddash-blue: 217 91% 60%;
+    --buddash-glow: 199 89% 48%;
 
     /* Zeus widget tokens */
     --zeus-gold: 43 90% 60%;
@@ -65,19 +69,19 @@
     --card-foreground: 60 10% 90%;
     --popover: 220 10% 12%;
     --popover-foreground: 60 10% 90%;
-    --primary: 80 15% 65%;
+    --primary: 217 91% 60%;
     --primary-foreground: 220 10% 10%;
     --secondary: 220 8% 20%;
     --secondary-foreground: 60 10% 90%;
     --muted: 220 8% 22%;
     --muted-foreground: 60 5% 60%;
-    --accent: 80 15% 65%;
+    --accent: 217 91% 60%;
     --accent-foreground: 220 10% 10%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 210 40% 98%;
-    --border: 60 10% 85%;
+    --border: 220 8% 28%;
     --input: 220 8% 25%;
-    --ring: 80 15% 65%;
+    --ring: 217 91% 60%;
   }
 }
 

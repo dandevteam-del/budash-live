@@ -8,13 +8,13 @@ import ZeusAvatar, { type AvatarState } from "./ZeusAvatar";
 type Msg = { role: "user" | "assistant"; content: string };
 
 const WELCOME =
-  "Hey! ⚡ I'm **Zeus**, your AI Budtender at The Heirloom Collective. Ask me about strains, products, deals, or anything cannabis-related. How can I help you today?";
+  "Hey! ⚡ I'm **Zeus**, your AI Budtender powered by Buddash. Ask me about strains, products, deals, or book a consultation. How can I help your dispensary today?";
 
 const QUICK_QUESTIONS = [
-  "What's good for relaxation?",
-  "Tell me about Mix N Match",
-  "Best strain for creativity?",
-  "What's High TAC?",
+  "Best strains for anxiety?",
+  "How do I boost my dispensary SEO?",
+  "Set up a deal promotion",
+  "Connect my menu system",
 ];
 
 const BudtenderChat = () => {
@@ -171,7 +171,7 @@ const BudtenderChat = () => {
                       ? "Thinking..."
                       : avatarState === "speaking"
                       ? "Typing..."
-                      : "AI Budtender"}
+                      : "AI Budtender · Buddash.ai"}
                   </p>
                 </div>
               </div>
