@@ -85,6 +85,33 @@ export type Database = {
           },
         ]
       }
+      category_mapping_rules: {
+        Row: {
+          canonical_category: string
+          canonical_subcategory: string | null
+          created_at: string
+          id: string
+          source_type: string | null
+          source_value: string
+        }
+        Insert: {
+          canonical_category: string
+          canonical_subcategory?: string | null
+          created_at?: string
+          id?: string
+          source_type?: string | null
+          source_value: string
+        }
+        Update: {
+          canonical_category?: string
+          canonical_subcategory?: string | null
+          created_at?: string
+          id?: string
+          source_type?: string | null
+          source_value?: string
+        }
+        Relationships: []
+      }
       deals: {
         Row: {
           active: boolean
@@ -281,6 +308,48 @@ export type Database = {
           website?: string | null
         }
         Relationships: []
+      }
+      inventory_snapshots: {
+        Row: {
+          captured_at: string
+          dispensary_id: string
+          id: string
+          in_stock: boolean
+          product_id: string
+          quantity: number
+        }
+        Insert: {
+          captured_at?: string
+          dispensary_id: string
+          id?: string
+          in_stock?: boolean
+          product_id: string
+          quantity?: number
+        }
+        Update: {
+          captured_at?: string
+          dispensary_id?: string
+          id?: string
+          in_stock?: boolean
+          product_id?: string
+          quantity?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "inventory_snapshots_dispensary_id_fkey"
+            columns: ["dispensary_id"]
+            isOneToOne: false
+            referencedRelation: "dispensaries"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "inventory_snapshots_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       leads: {
         Row: {
@@ -620,8 +689,44 @@ export type Database = {
           },
         ]
       }
+      product_overrides: {
+        Row: {
+          created_at: string
+          field_name: string
+          id: string
+          overridden_by: string
+          override_value: string
+          product_id: string
+        }
+        Insert: {
+          created_at?: string
+          field_name: string
+          id?: string
+          overridden_by: string
+          override_value: string
+          product_id: string
+        }
+        Update: {
+          created_at?: string
+          field_name?: string
+          id?: string
+          overridden_by?: string
+          override_value?: string
+          product_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_overrides_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       products: {
         Row: {
+          approval_status: string | null
           brand: string | null
           brand_id: string | null
           category: string
@@ -643,6 +748,7 @@ export type Database = {
           price: number
           sale_price: number | null
           slug: string | null
+          source_type: string | null
           stock_quantity: number
           strain_id: string | null
           strain_type: string | null
@@ -653,6 +759,7 @@ export type Database = {
           weight: string | null
         }
         Insert: {
+          approval_status?: string | null
           brand?: string | null
           brand_id?: string | null
           category?: string
@@ -674,6 +781,7 @@ export type Database = {
           price: number
           sale_price?: number | null
           slug?: string | null
+          source_type?: string | null
           stock_quantity?: number
           strain_id?: string | null
           strain_type?: string | null
@@ -684,6 +792,7 @@ export type Database = {
           weight?: string | null
         }
         Update: {
+          approval_status?: string | null
           brand?: string | null
           brand_id?: string | null
           category?: string
@@ -705,6 +814,7 @@ export type Database = {
           price?: number
           sale_price?: number | null
           slug?: string | null
+          source_type?: string | null
           stock_quantity?: number
           strain_id?: string | null
           strain_type?: string | null
