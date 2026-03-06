@@ -77,7 +77,7 @@ CREATE TABLE IF NOT EXISTS staffing_requests (
   id uuid DEFAULT gen_random_uuid() PRIMARY KEY,
   dispensary_id uuid REFERENCES dispensaries(id) ON DELETE CASCADE,
   worker_type text NOT NULL,
-  shift_date date NOT NULL,
+  shift_date date,
   shifts_needed int DEFAULT 1 CHECK (shifts_needed > 0),
   description text,
   status text DEFAULT 'open' CHECK (status IN ('open','filled','cancelled','completed')),
