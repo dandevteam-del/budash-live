@@ -11,8 +11,6 @@ import {
   Users,
   CreditCard,
   LogOut,
-  PhoneCall,
-  Zap,
 } from "lucide-react";
 
 const navItems = [
@@ -22,8 +20,6 @@ const navItems = [
   { label: "Deals", href: "/dashboard/deals", icon: Tag },
   { label: "Analytics", href: "/dashboard/analytics", icon: BarChart3 },
   { label: "Leads", href: "/dashboard/leads", icon: Users },
-  { label: "Outreach", href: "/dashboard/outreach", icon: PhoneCall },
-  { label: "Zeus AI", href: "/dashboard/zeus", icon: Zap },
   { label: "Billing", href: "/dashboard/billing", icon: CreditCard },
 ];
 

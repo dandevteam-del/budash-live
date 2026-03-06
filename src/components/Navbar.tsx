@@ -1,19 +1,58 @@
 import { useState, useEffect, useRef } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { Menu, X } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { Menu, X, MapPin, ChevronDown } from "lucide-react";
+import Logo from "./Logo";
+
+const locations = [
+  {
+    name: "The Bloomery",
+    shortName: "Bloomery",
+    address: "New Buffalo, MI 49117",
+    city: "New Buffalo, MI",
+    types: ["Rec"],
+  },
+  {
+    name: "Jars Cannabis",
+    shortName: "Jars",
+    address: "15600 Red Arrow Hwy",
+    city: "New Buffalo, MI 49117",
+    types: ["Rec"],
+  },
+  {
+    name: "Pinnacle Emporium",
+    shortName: "Pinnacle",
+    address: "16906 Red Arrow Hwy",
+    city: "New Buffalo, MI 49117",
+    types: ["Med", "Rec"],
+  },
+];
 
 const navLinks = [
-  { label: "Home", href: "/" },
-  { label: "Marketplace", href: "/dispensaries/all" },
-  { label: "Pricing", href: "/pricing" },
-  { label: "For Dispensaries", href: "/for-dispensaries" },
+  { label: "Menu", href: "/menu" },
+  { label: "Delivery", href: "/delivery" },
+  { label: "Shop", href: "#shop" },
+  { label: "About", href: "#about" },
 ];
 
 const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [locationOpen, setLocationOpen] = useState(false);
   const [visible, setVisible] = useState(true);
   const [hovered, setHovered] = useState(false);
   const lastScrollY = useRef(0);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setLocationOpen(false);
+      }
+    };
+    if (locationOpen) {
+      document.addEventListener("mousedown", handleClickOutside);
+    }
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, [locationOpen]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -37,46 +76,92 @@ const Navbar = () => {
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
+      {/* Top bar - Pre-orders + location */}
+      <div className="bg-secondary/50 py-1.5 hidden md:block">
+        <div className="max-w-7xl mx-auto px-6 flex items-center justify-between text-xs text-muted-foreground">
+          <div className="flex items-center gap-4">
+            <span className="text-primary font-semibold">Pre-Orders Open</span>
+            <span className="text-muted-foreground/60">•</span>
+            <span>Order Before 7:30PM</span>
+          </div>
+          <div className="relative" ref={dropdownRef}>
+            <button
+              onClick={() => setLocationOpen(!locationOpen)}
+              className="flex items-center gap-1.5 hover:text-foreground transition-colors"
+            >
+              <MapPin className="w-3 h-3" />
+              <span className="font-medium uppercase tracking-wider" style={{ fontFamily: "var(--font-display)" }}>Find a store</span>
+              <ChevronDown className="w-3 h-3" />
+            </button>
+            {locationOpen && (
+              <div className="absolute right-0 top-full mt-2 w-72 bg-card border border-secondary rounded-lg shadow-xl overflow-hidden z-50">
+                {locations.map((loc) => (
+                  <div key={loc.shortName} className="p-4 border-b border-secondary/50 last:border-0 hover:bg-secondary/30 transition-colors">
+                    <h4
+                      className="text-foreground text-xs font-bold uppercase tracking-wider mb-1"
+                      style={{ fontFamily: "var(--font-display)" }}
+                    >
+                      {loc.shortName}
+                    </h4>
+                    <p className="text-muted-foreground text-xs">{loc.address}</p>
+                    <p className="text-muted-foreground text-xs mb-2">{loc.city}</p>
+                    <div className="flex gap-2">
+                      {loc.types.map((type) => (
+                        <a
+                          key={type}
+                          href="#menu"
+                          className="text-[10px] font-semibold uppercase tracking-wider bg-primary/20 text-primary px-2 py-0.5 rounded hover:bg-primary/30 transition-colors"
+                          style={{ fontFamily: "var(--font-display)" }}
+                        >
+                          Shop {type}
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Main nav */}
       <nav className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-        {/* Logo */}
-        <Link to="/" className="flex items-center gap-0.5">
-          <span
-            className="text-foreground font-bold text-xl tracking-tight"
-            style={{ fontFamily: "var(--font-display)" }}
-          >
-            Buddash
-          </span>
-          <span
-            className="font-bold text-xl"
-            style={{ fontFamily: "var(--font-display)", color: "hsl(var(--primary))" }}
-          >
-            .ai
-          </span>
-        </Link>
+        <Logo compact />
 
         {/* Desktop links */}
         <ul className="hidden md:flex items-center gap-8">
           {navLinks.map((link) => (
             <li key={link.label}>
-              <Link
-                to={link.href}
-                className="text-foreground/80 hover:text-primary text-xs uppercase tracking-[0.2em] font-medium transition-colors"
-                style={{ fontFamily: "var(--font-display)" }}
-              >
-                {link.label}
-              </Link>
+              {link.href.startsWith("/") ? (
+                <a
+                  href={link.href}
+                  className="text-foreground/80 hover:text-primary text-xs uppercase tracking-[0.2em] font-medium transition-colors"
+                  style={{ fontFamily: "var(--font-display)" }}
+                >
+                  {link.label}
+                </a>
+              ) : (
+                <a
+                  href={link.href}
+                  className="text-foreground/80 hover:text-primary text-xs uppercase tracking-[0.2em] font-medium transition-colors"
+                  style={{ fontFamily: "var(--font-display)" }}
+                >
+                  {link.label}
+                </a>
+              )}
             </li>
           ))}
         </ul>
 
-        {/* CTA */}
-        <Link
-          to="/signup"
-          className="hidden md:inline-block bg-primary text-primary-foreground px-6 py-2.5 text-xs font-semibold uppercase tracking-widest rounded hover:brightness-110 transition-all"
+        {/* Order button */}
+        <a
+          href="/menu"
+          className="hidden md:inline-block bg-primary text-primary-foreground px-6 py-2.5 text-xs font-semibold uppercase tracking-widest rounded hover:opacity-90 transition-opacity"
           style={{ fontFamily: "var(--font-display)" }}
         >
-          Claim Your Listing
-        </Link>
+          Order Now
+        </a>
 
         {/* Mobile toggle */}
         <button
@@ -92,24 +177,34 @@ const Navbar = () => {
       {mobileOpen && (
         <div className="md:hidden bg-card border-t border-secondary px-6 py-6 space-y-4">
           {navLinks.map((link) => (
-            <Link
+            <a
               key={link.label}
-              to={link.href}
+              href={link.href}
               onClick={() => setMobileOpen(false)}
               className="block text-foreground/80 hover:text-primary text-sm uppercase tracking-[0.2em] font-medium"
               style={{ fontFamily: "var(--font-display)" }}
             >
               {link.label}
-            </Link>
+            </a>
           ))}
-          <Link
-            to="/signup"
+          {/* Mobile locations */}
+          <div className="pt-4 border-t border-secondary/50">
+            <p className="text-xs text-muted-foreground uppercase tracking-widest mb-3" style={{ fontFamily: "var(--font-display)" }}>Locations</p>
+            {locations.map((loc) => (
+              <div key={loc.shortName} className="mb-3">
+                <p className="text-foreground text-sm font-semibold">{loc.shortName}</p>
+                <p className="text-muted-foreground text-xs">{loc.address}, {loc.city}</p>
+              </div>
+            ))}
+          </div>
+          <a
+            href="#menu"
             onClick={() => setMobileOpen(false)}
             className="block bg-primary text-primary-foreground px-6 py-3 text-center text-xs font-semibold uppercase tracking-widest rounded mt-4"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            Claim Your Listing
-          </Link>
+            Order Now
+          </a>
         </div>
       )}
     </header>

@@ -5,7 +5,6 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import Index from "./pages/Index";
-import Pricing from "./pages/Pricing";
 import Menu from "./pages/Menu";
 import Delivery from "./pages/Delivery";
 import NotFound from "./pages/NotFound";
@@ -26,9 +25,6 @@ import CategoryCityPage from "./pages/category/CategoryCityPage";
 import StrainPage from "./pages/strains/StrainPage";
 import PriceComparison from "./pages/compare/PriceComparison";
 import ClaimDispensary from "./pages/dispensaries/ClaimDispensary";
-import OutreachDashboard from "./pages/outreach/OutreachDashboard";
-import ZeusCommandCenter from "./pages/zeus/ZeusCommandCenter";
-import ForDispensaries from "./pages/landing/ForDispensaries";
 
 const queryClient = new QueryClient();
 
@@ -40,10 +36,8 @@ const App = () => (
         <Sonner />
         <BrowserRouter>
           <Routes>
-            {/* Consumer / marketing routes */}
+            {/* Consumer routes */}
             <Route path="/" element={<Index />} />
-            <Route path="/pricing" element={<Pricing />} />
-            <Route path="/for-dispensaries" element={<ForDispensaries />} />
             <Route path="/menu" element={<Menu />} />
             <Route path="/delivery" element={<Delivery />} />
             <Route path="/dispensaries/:city" element={<CityPage />} />
@@ -60,10 +54,6 @@ const App = () => (
             <Route path="/login" element={<Login />} />
             <Route path="/signup" element={<Signup />} />
 
-            {/* Admin top-level shortcuts */}
-            <Route path="/admin/outreach" element={<OutreachDashboard />} />
-            <Route path="/admin/zeus" element={<ZeusCommandCenter />} />
-
             {/* Dashboard routes */}
             <Route path="/dashboard" element={<DashboardShell />}>
               <Route index element={<DashboardOverview />} />
@@ -72,8 +62,6 @@ const App = () => (
               <Route path="deals" element={<DashboardDeals />} />
               <Route path="analytics" element={<DashboardAnalytics />} />
               <Route path="leads" element={<DashboardLeads />} />
-              <Route path="outreach" element={<OutreachDashboard />} />
-              <Route path="zeus" element={<ZeusCommandCenter />} />
             </Route>
 
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}

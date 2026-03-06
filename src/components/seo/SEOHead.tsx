@@ -10,16 +10,11 @@ interface SEOHeadProps {
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
-const DEFAULT_TITLE = "Buddash.ai — AI-Powered Dispensary Platform";
-const DEFAULT_DESCRIPTION =
-  "Zeus AI budtender, automated SEO, lead capture, and analytics for cannabis dispensaries. Join 500+ dispensaries growing with Buddash.";
-const DEFAULT_OG_IMAGE = "/og-image.png";
-
 const SEOHead = ({
-  title = DEFAULT_TITLE,
-  description = DEFAULT_DESCRIPTION,
+  title,
+  description,
   canonical,
-  ogImage = DEFAULT_OG_IMAGE,
+  ogImage,
   ogType = "website",
   noindex = false,
   jsonLd,
@@ -46,7 +41,6 @@ const SEOHead = ({
 
       {/* Twitter */}
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:site" content="@buddash_ai" />
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
       {ogImage && <meta name="twitter:image" content={ogImage} />}
