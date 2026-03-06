@@ -214,62 +214,127 @@ export type Database = {
       products: {
         Row: {
           brand: string | null
+          brand_id: string | null
           category: string
+          category_id: string | null
           cbd_percentage: number | null
+          compare_at_price: number | null
           created_at: string
           description: string | null
+          dispensary_id: string | null
+          effects_json: Json | null
+          external_source_id: string | null
           featured: boolean
           id: string
           image_url: string | null
           in_stock: boolean
+          last_synced_at: string | null
           name: string
+          normalized_name: string | null
           price: number
+          sale_price: number | null
+          slug: string | null
           stock_quantity: number
+          strain_id: string | null
           strain_type: string | null
           subcategory: string | null
+          tags_json: Json | null
           thc_percentage: number | null
           updated_at: string
           weight: string | null
         }
         Insert: {
           brand?: string | null
+          brand_id?: string | null
           category?: string
+          category_id?: string | null
           cbd_percentage?: number | null
+          compare_at_price?: number | null
           created_at?: string
           description?: string | null
+          dispensary_id?: string | null
+          effects_json?: Json | null
+          external_source_id?: string | null
           featured?: boolean
           id?: string
           image_url?: string | null
           in_stock?: boolean
+          last_synced_at?: string | null
           name: string
+          normalized_name?: string | null
           price: number
+          sale_price?: number | null
+          slug?: string | null
           stock_quantity?: number
+          strain_id?: string | null
           strain_type?: string | null
           subcategory?: string | null
+          tags_json?: Json | null
           thc_percentage?: number | null
           updated_at?: string
           weight?: string | null
         }
         Update: {
           brand?: string | null
+          brand_id?: string | null
           category?: string
+          category_id?: string | null
           cbd_percentage?: number | null
+          compare_at_price?: number | null
           created_at?: string
           description?: string | null
+          dispensary_id?: string | null
+          effects_json?: Json | null
+          external_source_id?: string | null
           featured?: boolean
           id?: string
           image_url?: string | null
           in_stock?: boolean
+          last_synced_at?: string | null
           name?: string
+          normalized_name?: string | null
           price?: number
+          sale_price?: number | null
+          slug?: string | null
           stock_quantity?: number
+          strain_id?: string | null
           strain_type?: string | null
           subcategory?: string | null
+          tags_json?: Json | null
           thc_percentage?: number | null
           updated_at?: string
           weight?: string | null
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "products_brand_id_fkey"
+            columns: ["brand_id"]
+            isOneToOne: false
+            referencedRelation: "brands"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "products_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "categories"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "products_dispensary_id_fkey"
+            columns: ["dispensary_id"]
+            isOneToOne: false
+            referencedRelation: "dispensaries"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "products_strain_id_fkey"
+            columns: ["strain_id"]
+            isOneToOne: false
+            referencedRelation: "strains"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       strains: {
         Row: {
