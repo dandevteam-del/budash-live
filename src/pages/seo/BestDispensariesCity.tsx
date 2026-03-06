@@ -22,7 +22,7 @@ const BestDispensariesCity = () => {
     queryFn: async () => {
       const { data } = await supabase
         .from("dispensaries")
-        .select("id, name, slug, city, state, rating, review_count, description, services, address")
+        .select("id, name, slug, city, state, rating, review_count, description, address_1, recreational_available, medical_available, delivery_available")
         .ilike("city", `%${cityName}%`)
         .order("rating", { ascending: false })
         .limit(10);
@@ -91,19 +91,17 @@ const BestDispensariesCity = () => {
                           </span>
                         )}
                       </div>
-                      {d.address && (
+                      {d.address_1 && (
                         <p className="text-muted-foreground text-sm flex items-center gap-1 mb-2">
-                          <MapPin className="w-3.5 h-3.5" /> {d.address}
+                          <MapPin className="w-3.5 h-3.5" /> {d.address_1}
                         </p>
                       )}
                       {d.description && <p className="text-muted-foreground text-sm line-clamp-2">{d.description}</p>}
-                      {d.services && d.services.length > 0 && (
-                        <div className="flex flex-wrap gap-2 mt-3">
-                          {(d.services as string[]).slice(0, 4).map((s) => (
-                            <span key={s} className="text-xs bg-secondary/50 text-muted-foreground px-2 py-0.5 rounded-full capitalize">{s.replace(/_/g, " ")}</span>
-                          ))}
-                        </div>
-                      )}
+                      <div className="flex flex-wrap gap-2 mt-3">
+                        {d.recreational_available && <span className="text-xs bg-secondary/50 text-muted-foreground px-2 py-0.5 rounded-full">Recreational</span>}
+                        {d.medical_available && <span className="text-xs bg-secondary/50 text-muted-foreground px-2 py-0.5 rounded-full">Medical</span>}
+                        {d.delivery_available && <span className="text-xs bg-secondary/50 text-muted-foreground px-2 py-0.5 rounded-full">Delivery</span>}
+                      </div>
                     </div>
                     <ArrowRight className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors shrink-0 mt-1" />
                   </div>
