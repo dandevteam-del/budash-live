@@ -647,6 +647,59 @@ export type Database = {
           },
         ]
       }
+      pos_connectors: {
+        Row: {
+          api_endpoint: string | null
+          api_key_encrypted: string | null
+          config_json: Json | null
+          connector_type: string
+          created_at: string
+          dispensary_id: string
+          id: string
+          is_active: boolean
+          last_sync_at: string | null
+          last_sync_status: string | null
+          sync_interval_minutes: number
+          updated_at: string
+        }
+        Insert: {
+          api_endpoint?: string | null
+          api_key_encrypted?: string | null
+          config_json?: Json | null
+          connector_type: string
+          created_at?: string
+          dispensary_id: string
+          id?: string
+          is_active?: boolean
+          last_sync_at?: string | null
+          last_sync_status?: string | null
+          sync_interval_minutes?: number
+          updated_at?: string
+        }
+        Update: {
+          api_endpoint?: string | null
+          api_key_encrypted?: string | null
+          config_json?: Json | null
+          connector_type?: string
+          created_at?: string
+          dispensary_id?: string
+          id?: string
+          is_active?: boolean
+          last_sync_at?: string | null
+          last_sync_status?: string | null
+          sync_interval_minutes?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pos_connectors_dispensary_id_fkey"
+            columns: ["dispensary_id"]
+            isOneToOne: false
+            referencedRelation: "dispensaries"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       price_snapshots: {
         Row: {
           captured_at: string

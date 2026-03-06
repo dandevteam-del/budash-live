@@ -2,15 +2,17 @@ import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { Plus, Trash2, Pencil, Upload, Package } from "lucide-react";
+import { Plus, Trash2, Pencil, Upload, Package, Plug } from "lucide-react";
 import { useState } from "react";
 import CSVMenuUpload from "@/components/dashboard/CSVMenuUpload";
+import POSIntegrationPanel from "@/components/dashboard/POSIntegrationPanel";
 import ProductEditForm from "@/components/dashboard/ProductEditForm";
 
 const DashboardMenu = () => {
   const { user } = useAuth();
   const queryClient = useQueryClient();
   const [showCSV, setShowCSV] = useState(false);
+  const [showPOS, setShowPOS] = useState(false);
   const [editingProduct, setEditingProduct] = useState<any | null>(null);
   const [showAddForm, setShowAddForm] = useState(false);
   const [filterCategory, setFilterCategory] = useState<string>("all");
@@ -60,13 +62,19 @@ const DashboardMenu = () => {
         </div>
         <div className="flex items-center gap-3">
           <button
-            onClick={() => { setShowCSV(!showCSV); setShowAddForm(false); setEditingProduct(null); }}
+            onClick={() => { setShowPOS(!showPOS); setShowCSV(false); setShowAddForm(false); setEditingProduct(null); }}
+            className="flex items-center gap-2 border border-secondary text-foreground px-4 py-2 rounded-lg text-sm font-semibold hover:bg-secondary/30 transition-colors"
+          >
+            <Plug className="w-4 h-4" />POS Sync
+          </button>
+          <button
+            onClick={() => { setShowCSV(!showCSV); setShowPOS(false); setShowAddForm(false); setEditingProduct(null); }}
             className="flex items-center gap-2 border border-secondary text-foreground px-4 py-2 rounded-lg text-sm font-semibold hover:bg-secondary/30 transition-colors"
           >
             <Upload className="w-4 h-4" />CSV Import
           </button>
           <button
-            onClick={() => { setShowAddForm(!showAddForm); setShowCSV(false); setEditingProduct(null); }}
+            onClick={() => { setShowAddForm(!showAddForm); setShowCSV(false); setShowPOS(false); setEditingProduct(null); }}
             className="flex items-center gap-2 bg-primary text-primary-foreground px-5 py-2 rounded-lg text-sm font-semibold uppercase tracking-widest hover:opacity-90"
             style={{ fontFamily: "var(--font-display)" }}
           >
@@ -74,6 +82,13 @@ const DashboardMenu = () => {
           </button>
         </div>
       </div>
+
+      {/* POS Integration Panel */}
+      {showPOS && merchant?.dispensary_id && (
+        <div className="mb-6">
+          <POSIntegrationPanel dispensaryId={merchant.dispensary_id} />
+        </div>
+      )}
 
       {/* CSV Upload Panel */}
       {showCSV && merchant?.dispensary_id && (
