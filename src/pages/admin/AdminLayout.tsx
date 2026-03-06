@@ -1,10 +1,11 @@
 import { Navigate, Outlet, Link, useLocation } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
-import { LayoutDashboard, Store, ClipboardList, UserCheck, Users, Zap, LogOut } from "lucide-react";
+import { LayoutDashboard, Store, ClipboardList, UserCheck, Users, Zap, Globe, LogOut } from "lucide-react";
 
 const adminNav = [
   { label: "Overview", href: "/admin", icon: LayoutDashboard },
   { label: "Dispensaries", href: "/admin/dispensaries", icon: Store },
+  { label: "Menu Prefill", href: "/admin/prefill", icon: Globe },
   { label: "Orders", href: "/admin/orders", icon: ClipboardList },
   { label: "Staffing", href: "/admin/staffing", icon: UserCheck },
   { label: "Onboarding", href: "/admin/onboarding", icon: Users },

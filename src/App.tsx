@@ -56,6 +56,7 @@ const AdminOrders = lazy(() => import("./pages/admin/AdminOrders"));
 const AdminStaffing = lazy(() => import("./pages/admin/AdminStaffing"));
 const AdminOnboarding = lazy(() => import("./pages/admin/AdminOnboarding"));
 const AdminZeus = lazy(() => import("./pages/admin/AdminZeus"));
+const AdminPrefill = lazy(() => import("./pages/admin/AdminPrefill"));
 
 const queryClient = new QueryClient();
 
@@ -124,6 +125,7 @@ const App = () => (
               <Route path="/admin" element={<AdminLayout />}>
                 <Route index element={<AdminDashboard />} />
                 <Route path="dispensaries" element={<AdminDispensaries />} />
+                <Route path="prefill" element={<AdminPrefill />} />
                 <Route path="orders" element={<AdminOrders />} />
                 <Route path="staffing" element={<AdminStaffing />} />
                 <Route path="onboarding" element={<AdminOnboarding />} />

@@ -2,11 +2,12 @@ import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { Plus, Trash2, Pencil, Upload, Package, Plug } from "lucide-react";
+import { Plus, Trash2, Pencil, Upload, Package, Plug, ShieldCheck } from "lucide-react";
 import { useState } from "react";
 import CSVMenuUpload from "@/components/dashboard/CSVMenuUpload";
 import POSIntegrationPanel from "@/components/dashboard/POSIntegrationPanel";
 import ProductEditForm from "@/components/dashboard/ProductEditForm";
+import ApprovalQueue from "@/components/dashboard/ApprovalQueue";
 
 const DashboardMenu = () => {
   const { user } = useAuth();
@@ -15,6 +16,7 @@ const DashboardMenu = () => {
   const [showPOS, setShowPOS] = useState(false);
   const [editingProduct, setEditingProduct] = useState<any | null>(null);
   const [showAddForm, setShowAddForm] = useState(false);
+  const [showApprovalQueue, setShowApprovalQueue] = useState(false);
   const [filterCategory, setFilterCategory] = useState<string>("all");
 
   const { data: merchant } = useQuery({
@@ -29,9 +31,18 @@ const DashboardMenu = () => {
   const { data: products, isLoading } = useQuery({
     queryKey: ["merchant-products", merchant?.dispensary_id],
     queryFn: async () => {
-      const { data, error } = await supabase.from("products").select("*").eq("dispensary_id", merchant!.dispensary_id).order("category").order("name");
+      const { data, error } = await supabase.from("products").select("*").eq("dispensary_id", merchant!.dispensary_id).neq("approval_status", "rejected").order("category").order("name");
       if (error) throw error;
       return data;
+    },
+    enabled: !!merchant?.dispensary_id,
+  });
+
+  const { data: pendingCount } = useQuery({
+    queryKey: ["pending-count", merchant?.dispensary_id],
+    queryFn: async () => {
+      const { count } = await supabase.from("products").select("id", { count: "exact", head: true }).eq("dispensary_id", merchant!.dispensary_id).eq("approval_status", "pending_review");
+      return count || 0;
     },
     enabled: !!merchant?.dispensary_id,
   });
@@ -61,20 +72,31 @@ const DashboardMenu = () => {
           </p>
         </div>
         <div className="flex items-center gap-3">
+          {(pendingCount ?? 0) > 0 && (
+            <button
+              onClick={() => { setShowApprovalQueue(!showApprovalQueue); setShowPOS(false); setShowCSV(false); setShowAddForm(false); setEditingProduct(null); }}
+              className="relative flex items-center gap-2 border border-yellow-500/50 text-yellow-500 px-4 py-2 rounded-lg text-sm font-semibold hover:bg-yellow-500/10 transition-colors"
+            >
+              <ShieldCheck className="w-4 h-4" />Review
+              <span className="absolute -top-2 -right-2 bg-yellow-500 text-background text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center">
+                {pendingCount}
+              </span>
+            </button>
+          )}
           <button
-            onClick={() => { setShowPOS(!showPOS); setShowCSV(false); setShowAddForm(false); setEditingProduct(null); }}
+            onClick={() => { setShowPOS(!showPOS); setShowCSV(false); setShowAddForm(false); setEditingProduct(null); setShowApprovalQueue(false); }}
             className="flex items-center gap-2 border border-secondary text-foreground px-4 py-2 rounded-lg text-sm font-semibold hover:bg-secondary/30 transition-colors"
           >
             <Plug className="w-4 h-4" />POS Sync
           </button>
           <button
-            onClick={() => { setShowCSV(!showCSV); setShowPOS(false); setShowAddForm(false); setEditingProduct(null); }}
+            onClick={() => { setShowCSV(!showCSV); setShowPOS(false); setShowAddForm(false); setEditingProduct(null); setShowApprovalQueue(false); }}
             className="flex items-center gap-2 border border-secondary text-foreground px-4 py-2 rounded-lg text-sm font-semibold hover:bg-secondary/30 transition-colors"
           >
             <Upload className="w-4 h-4" />CSV Import
           </button>
           <button
-            onClick={() => { setShowAddForm(!showAddForm); setShowCSV(false); setShowPOS(false); setEditingProduct(null); }}
+            onClick={() => { setShowAddForm(!showAddForm); setShowCSV(false); setShowPOS(false); setEditingProduct(null); setShowApprovalQueue(false); }}
             className="flex items-center gap-2 bg-primary text-primary-foreground px-5 py-2 rounded-lg text-sm font-semibold uppercase tracking-widest hover:opacity-90"
             style={{ fontFamily: "var(--font-display)" }}
           >
@@ -94,6 +116,13 @@ const DashboardMenu = () => {
       {showCSV && merchant?.dispensary_id && (
         <div className="mb-6">
           <CSVMenuUpload dispensaryId={merchant.dispensary_id} />
+        </div>
+      )}
+
+      {/* Approval Queue */}
+      {showApprovalQueue && merchant?.dispensary_id && (
+        <div className="mb-6">
+          <ApprovalQueue dispensaryId={merchant.dispensary_id} />
         </div>
       )}
 
