@@ -1,4 +1,4 @@
-import logoImg from "@/assets/logo-buddash.jpg";
+import logoImg from "@/assets/logo-buddash.png";
 
 const Logo = ({ compact = false }: { compact?: boolean }) => {
   return (
