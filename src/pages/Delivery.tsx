@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import SEOHead from "@/components/seo/SEOHead";
 import { useDispensaries } from "@/hooks/useDispensaries";
 import OpenClosedBadge from "@/components/marketplace/OpenClosedBadge";
+import DispensaryMap from "@/components/DispensaryMap";
 
 type Filter = "all" | "delivery" | "pickup" | "top";
 
@@ -75,6 +76,10 @@ const Delivery = () => {
               </button>
             ))}
           </div>
+
+          {!isLoading && dispensaries && dispensaries.length > 0 && (
+            <DispensaryMap dispensaries={dispensaries} />
+          )}
 
           {isLoading ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
