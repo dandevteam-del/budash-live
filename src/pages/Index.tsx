@@ -12,6 +12,7 @@ import AboutSection from "@/components/AboutSection";
 import Footer from "@/components/Footer";
 import BudtenderChat from "@/components/BudtenderChat";
 import ScrollReveal from "@/components/ScrollReveal";
+import ROICalculator from "@/components/ROICalculator";
 import MobileOrderButton from "@/components/MobileOrderButton";
 
 const Index = () => {
@@ -33,6 +34,7 @@ const Index = () => {
         <ScrollReveal delay={0.05}><HighTHC /></ScrollReveal>
         <ScrollReveal delay={0.05}><BestDispensary /></ScrollReveal>
         <ScrollReveal delay={0.05}><AboutSection /></ScrollReveal>
+        <ROICalculator />
       </main>
       <Footer />
       <MobileOrderButton />
