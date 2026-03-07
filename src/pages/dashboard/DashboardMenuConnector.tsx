@@ -50,7 +50,7 @@ export default function DashboardMenuConnector() {
     queryKey: ['pos-integrations', dispensaryId],
     queryFn: async () => {
       if (!dispensaryId) return [];
-      const { data } = await supabase
+      const { data } = await (supabase as any)
         .from('pos_integrations')
         .select('*')
         .eq('dispensary_id', dispensaryId);
@@ -64,7 +64,7 @@ export default function DashboardMenuConnector() {
     queryKey: ['menu-products', dispensaryId],
     queryFn: async () => {
       if (!dispensaryId) return [];
-      const { data } = await supabase
+      const { data } = await (supabase as any)
         .from('menu_products')
         .select('*')
         .eq('dispensary_id', dispensaryId)
@@ -80,7 +80,7 @@ export default function DashboardMenuConnector() {
     queryKey: ['pending-products', dispensaryId],
     queryFn: async () => {
       if (!dispensaryId) return [];
-      const { data } = await supabase
+      const { data } = await (supabase as any)
         .from('menu_products')
         .select('*')
         .eq('dispensary_id', dispensaryId)
@@ -93,7 +93,7 @@ export default function DashboardMenuConnector() {
 
   const connectPOS = useMutation({
     mutationFn: async ({ posSource, apiKey, locationId }: any) => {
-      const { data, error } = await supabase
+      const { data, error } = await (supabase as any)
         .from('pos_integrations')
         .upsert({
           dispensary_id: dispensaryId,
@@ -187,11 +187,11 @@ export default function DashboardMenuConnector() {
       const batchSize = 50;
       let imported = 0;
       for (let i = 0; i < products.length; i += batchSize) {
-        const { error } = await supabase.from('menu_products').insert(products.slice(i, i + batchSize));
+        const { error } = await (supabase as any).from('menu_products').insert(products.slice(i, i + batchSize));
         if (!error) imported += Math.min(batchSize, products.length - i);
       }
 
-      await supabase.from('csv_import_jobs').insert({
+      await (supabase as any).from('csv_import_jobs').insert({
         dispensary_id: dispensaryId,
         filename: csvFile.name,
         status: 'completed',
@@ -212,7 +212,7 @@ export default function DashboardMenuConnector() {
 
   const approveProduct = useMutation({
     mutationFn: async (productId: string) => {
-      const { error } = await supabase
+      const { error } = await (supabase as any)
         .from('menu_products')
         .update({ approved_at: new Date().toISOString(), requires_approval: false })
         .eq('id', productId);
@@ -392,17 +392,17 @@ export default function DashboardMenuConnector() {
                   className={`text-left p-4 rounded-xl border transition-all ${
                     selectedPOS === pos.id
                       ? 'border-blue-500 bg-blue-500/10'
-                      : existing?.status === 'connected'
+                       : (existing as any)?.status === 'connected'
                       ? 'border-green-500/40 bg-green-500/5'
                       : 'border-gray-700 bg-gray-800/50 hover:border-gray-600'
                   }`}
                 >
                   <div className="flex items-start justify-between mb-2">
                     <span className="text-3xl">{pos.logo}</span>
-                    {existing?.status === 'connected' && (
+                    {(existing as any)?.status === 'connected' && (
                       <CheckCircle2 className="w-4 h-4 text-green-400" />
                     )}
-                    {existing?.status === 'error' && (
+                    {(existing as any)?.status === 'error' && (
                       <AlertCircle className="w-4 h-4 text-red-400" />
                     )}
                   </div>
@@ -703,7 +703,7 @@ function ManualProductForm({ dispensaryId }: { dispensaryId?: string }) {
       toast({ title: 'Name and price required', variant: 'destructive' });
       return;
     }
-    const { error } = await supabase.from('menu_products').insert({
+    const { error } = await (supabase as any).from('menu_products').insert({
       dispensary_id: dispensaryId,
       source_type: 'manual',
       mode: 'B',

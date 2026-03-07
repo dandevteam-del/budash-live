@@ -89,7 +89,7 @@ export default function ClosingDemo() {
       return data.map(p => ({
         name: p.name,
         category: p.category,
-        thc: p.thc_percent ? `${p.thc_percent}%` : '—',
+        thc: p.thc_percentage ? `${p.thc_percentage}%` : '—',
         price: p.price,
         img: p.image_url || DEMO_PRODUCTS[0].img,
       }));
