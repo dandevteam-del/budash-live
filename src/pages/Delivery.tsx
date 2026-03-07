@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import SEOHead from "@/components/seo/SEOHead";
 import { useDispensaries } from "@/hooks/useDispensaries";
 import OpenClosedBadge from "@/components/marketplace/OpenClosedBadge";
+import DispensaryMap from "@/components/DispensaryMap";
 
 type Filter = "all" | "delivery" | "pickup" | "top";
 
