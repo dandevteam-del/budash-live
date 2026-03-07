@@ -30,7 +30,7 @@ const WorkerDashboard = () => {
   const { data: assignments } = useQuery({
     queryKey: ["my-assignments", worker?.id],
     queryFn: async () => {
-      const { data, error } = await supabase
+      const { data, error } = await (supabase as any)
         .from("assignments")
         .select("*, staffing_requests(worker_type, shift_date, description, budget_per_shift, dispensaries(name, city))")
         .eq("worker_id", worker!.id)
@@ -59,7 +59,7 @@ const WorkerDashboard = () => {
   const applyMutation = useMutation({
     mutationFn: async (requestId: string) => {
       const req = openRequests?.find((r: any) => r.id === requestId);
-      const { error } = await supabase.from("assignments").insert({
+      const { error } = await (supabase as any).from("assignments").insert({
         request_id: requestId,
         worker_id: worker!.id,
         dispensary_id: req?.dispensary_id,
@@ -127,7 +127,7 @@ const WorkerDashboard = () => {
                   { label: "Total Earned", value: `$${totalEarnings.toFixed(0)}`, icon: DollarSign, color: "text-green-400" },
                   { label: "Confirmed Shifts", value: confirmedShifts, icon: Clock, color: "text-yellow-400" },
                   { label: "Completed", value: completedShifts, icon: CheckCircle, color: "text-blue-400" },
-                  { label: "Rating", value: worker.rating > 0 ? `${worker.rating.toFixed(1)} ★` : "New", icon: Star, color: "text-yellow-400" },
+                  { label: "Rating", value: (worker as any).rating > 0 ? `${(worker as any).rating.toFixed(1)} ★` : "New", icon: Star, color: "text-yellow-400" },
                 ].map((s) => (
                   <div key={s.label} className="bg-card border border-secondary rounded-xl p-4">
                     <div className="flex items-center justify-between mb-2">

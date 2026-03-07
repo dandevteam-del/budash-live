@@ -46,7 +46,7 @@ const AdminStaffing = () => {
   const assignWorker = useMutation({
     mutationFn: async ({ requestId, workerId }: { requestId: string; workerId: string }) => {
       const req = requests?.find((r: any) => r.id === requestId);
-      const { error } = await supabase.from("assignments").insert({
+      const { error } = await (supabase as any).from("assignments").insert({
         request_id: requestId,
         worker_id: workerId,
         dispensary_id: req?.dispensary_id,
