@@ -7,6 +7,7 @@ import { HelmetProvider } from "react-helmet-async";
 import { lazy, Suspense } from "react";
 import { CartProvider } from "./components/CartContext";
 import Cart from "./components/Cart";
+import MerchantAssistant from "./components/MerchantAssistant";
 
 // ── Consumer Pages ──────────────────────────────────────────────────────────
 import Index from "./pages/Index";
@@ -145,6 +146,7 @@ const App = () => (
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>
+          <MerchantAssistant />
         </BrowserRouter>
         </CartProvider>
       </TooltipProvider>
