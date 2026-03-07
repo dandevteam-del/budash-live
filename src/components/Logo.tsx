@@ -7,7 +7,7 @@ const Logo = ({ compact = false }: { compact?: boolean }) => {
             fontFamily: "'Oswald', sans-serif",
             fontWeight: 700,
             fontSize: '1.25rem',
-            color: '#2563EB',
+            color: '#1a1a2e',
             letterSpacing: '-0.02em',
           }}
         >
@@ -18,7 +18,7 @@ const Logo = ({ compact = false }: { compact?: boolean }) => {
             fontFamily: "'Oswald', sans-serif",
             fontWeight: 500,
             fontSize: '1rem',
-            color: 'hsl(60, 10%, 90%)',
+            color: '#4a4a6a',
             letterSpacing: '0.08em',
           }}
         >
@@ -35,7 +35,7 @@ const Logo = ({ compact = false }: { compact?: boolean }) => {
           fontFamily: "'Oswald', sans-serif",
           fontWeight: 700,
           fontSize: '1.75rem',
-          color: '#2563EB',
+          color: '#1a1a2e',
           letterSpacing: '-0.02em',
           lineHeight: 1,
         }}
@@ -47,7 +47,7 @@ const Logo = ({ compact = false }: { compact?: boolean }) => {
           fontFamily: "'Oswald', sans-serif",
           fontWeight: 400,
           fontSize: '1.25rem',
-          color: '#60A5FA',
+          color: '#4a4a6a',
           letterSpacing: '0.12em',
           lineHeight: 1,
           alignSelf: 'flex-end',
