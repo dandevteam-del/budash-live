@@ -48,6 +48,10 @@ const WorkerDashboard = lazy(() => import("./pages/staffing/WorkerDashboard"));
 const BestDispensariesCity = lazy(() => import("./pages/seo/BestDispensariesCity"));
 const NearCity = lazy(() => import("./pages/seo/NearCity"));
 
+// ── Menu Connector + Closing Framework (lazy) ───────────────────────────────
+const DashboardMenuConnector = lazy(() => import("./pages/dashboard/DashboardMenuConnector"));
+const ClosingDemo = lazy(() => import("./pages/close/ClosingDemo"));
+
 // ── Phase 7: Admin (lazy) ───────────────────────────────────────────────────
 const AdminLayout = lazy(() => import("./pages/admin/AdminLayout"));
 const AdminDashboard = lazy(() => import("./pages/admin/AdminDashboard"));
@@ -103,6 +107,10 @@ const App = () => (
               <Route path="/workers/join" element={<WorkerOnboarding />} />
               <Route path="/workers/dashboard" element={<WorkerDashboard />} />
 
+              {/* Closing Demo / Receptionist Mode */}
+              <Route path="/demo" element={<ClosingDemo />} />
+              <Route path="/demo/:slug" element={<ClosingDemo />} />
+
               {/* Phase 6: SEO */}
               <Route path="/best-dispensaries/:city" element={<BestDispensariesCity />} />
               <Route path="/dispensaries-near/:city" element={<NearCity />} />
@@ -119,6 +127,7 @@ const App = () => (
                 <Route path="orders" element={<DashboardOrders />} />
                 <Route path="billing" element={<DashboardBilling />} />
                 <Route path="staffing" element={<DashboardStaffing />} />
+                <Route path="menu-connector" element={<DashboardMenuConnector />} />
               </Route>
 
               {/* Phase 7: Admin */}

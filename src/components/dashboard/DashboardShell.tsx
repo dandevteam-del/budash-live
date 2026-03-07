@@ -13,11 +13,13 @@ import {
   ClipboardList,
   UserCheck,
   LogOut,
+  Zap,
 } from "lucide-react";
 
 const navItems = [
   { label: "Overview", href: "/dashboard", icon: LayoutDashboard },
   { label: "Listing", href: "/dashboard/listing", icon: Store },
+  { label: "Menu Connector", href: "/dashboard/menu-connector", icon: Zap },
   { label: "Menu", href: "/dashboard/menu", icon: ShoppingBag },
   { label: "Deals", href: "/dashboard/deals", icon: Tag },
   { label: "Orders", href: "/dashboard/orders", icon: ClipboardList },
