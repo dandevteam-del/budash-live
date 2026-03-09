@@ -4,7 +4,7 @@ const SocialIcons = () => {
   return (
     <div className="flex items-center gap-5">
       <a
-        href="https://www.facebook.com/heirloomthc/"
+        href="https://www.facebook.com/buddash.ai"
         target="_blank"
         rel="noopener noreferrer"
         className="text-muted-foreground hover:text-foreground transition-colors"
@@ -13,7 +13,7 @@ const SocialIcons = () => {
         <Facebook className="w-5 h-5" />
       </a>
       <a
-        href="https://www.instagram.com/heirloomthc/"
+        href="https://www.instagram.com/buddash.ai"
         target="_blank"
         rel="noopener noreferrer"
         className="text-muted-foreground hover:text-foreground transition-colors"

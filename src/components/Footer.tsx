@@ -13,7 +13,7 @@ const Footer = () => {
               <Logo />
             </div>
             <p className="text-muted-foreground text-sm leading-relaxed">
-              Cannabis delivery marketplace for New Buffalo, Michigan. 15 dispensaries, 227+ products, one platform.
+              SW Michigan's cannabis marketplace — dispensaries, deals, menus, and online ordering across the corridor.
             </p>
             <SocialIcons />
           </div>
@@ -60,7 +60,7 @@ const Footer = () => {
               <li>
                 <div className="flex items-start gap-2">
                   <Truck className="w-4 h-4 mt-0.5 text-primary shrink-0" />
-                  <span>15 licensed dispensaries<br />227+ real products</span>
+                  <span>16+ licensed dispensaries<br />across SW Michigan</span>
                 </div>
               </li>
               <li className="flex items-start gap-2">
@@ -81,7 +81,7 @@ const Footer = () => {
             <ul className="space-y-3 text-muted-foreground text-sm">
               <li className="flex items-start gap-2">
                 <Mail className="w-4 h-4 mt-0.5 text-primary shrink-0" />
-                <span>info@93petro.com</span>
+                <span>hello@buddash.ai</span>
               </li>
             </ul>
             <div className="mt-6">
@@ -99,7 +99,7 @@ const Footer = () => {
         {/* Bottom bar */}
         <div className="mt-16 pt-8 border-t border-secondary/50 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-muted-foreground text-xs">
-            &copy; {new Date().getFullYear()} 93 Petro. All rights reserved. Michigan licensed delivery.
+            &copy; {new Date().getFullYear()} Buddash.ai. All rights reserved. SW Michigan cannabis marketplace.
           </p>
           <div className="flex gap-6 text-muted-foreground text-xs">
             <a href="#" className="hover:text-primary transition-colors">Privacy Policy</a>

@@ -6,6 +6,7 @@ const Logo = ({ compact = false }: { compact?: boolean }) => {
       src={logoImg}
       alt="Buddash.ai"
       className={compact ? "h-8 w-auto" : "h-12 w-auto"}
+      style={{ mixBlendMode: "screen" }}
     />
   );
 };

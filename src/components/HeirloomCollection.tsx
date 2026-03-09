@@ -16,7 +16,7 @@ const HeirloomCollection = () => {
             className="text-primary text-xs uppercase tracking-[0.4em] mb-4"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            Exclusive In-House Brand
+            Curated by Buddash.ai
           </p>
         </ScrollReveal>
         <ScrollReveal delay={0.1}>
@@ -24,13 +24,13 @@ const HeirloomCollection = () => {
             className="text-foreground text-4xl sm:text-6xl font-bold uppercase tracking-wide mb-6 leading-tight"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            The Heirloom Collection
+            The Buddash Select Collection
           </h2>
         </ScrollReveal>
         <ScrollReveal delay={0.2}>
           <p className="text-muted-foreground text-lg sm:text-xl max-w-3xl mx-auto leading-relaxed mb-10">
-            Our Heirloom lineup brings craft-quality flower, pre‑rolls, concentrates, edibles & vapes — 
-            grown and crafted exclusively for The Heirloom Collective. Premium quality you won't find anywhere else.
+            Discover craft-quality flower, pre‑rolls, concentrates, edibles & vapes from SW Michigan's
+            top dispensaries — curated and verified by Buddash.ai for premium quality and unbeatable value.
           </p>
         </ScrollReveal>
         <ScrollReveal delay={0.3}>
