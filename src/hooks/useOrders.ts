@@ -96,7 +96,7 @@ export function useUserOrders() {
   return useQuery({
     queryKey: ["user-orders", user?.id],
     queryFn: async () => {
-      const { data, error } = await supabase
+      const { data, error } = await (supabase as any)
         .from("orders")
         .select("*, order_items(*), dispensaries(name, city)")
         .eq("user_id", user!.id)

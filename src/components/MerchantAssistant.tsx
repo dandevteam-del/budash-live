@@ -53,17 +53,22 @@ export default function MerchantAssistant() {
     setMessages((prev) => [...prev, { role: "assistant", content: "" }]);
 
     try {
-      for await (const chunk of streamBudtender(fullText)) {
-        assistantContent += chunk;
-        setMessages((prev) => {
-          const updated = [...prev];
-          updated[updated.length - 1] = {
-            role: "assistant",
-            content: assistantContent,
-          };
-          return updated;
-        });
-      }
+      await streamBudtender({
+        messages: [...messages, userMsg].map((m) => ({ role: m.role, content: m.content })),
+        onDelta: (chunk) => {
+          assistantContent += chunk;
+          setMessages((prev) => {
+            const updated = [...prev];
+            updated[updated.length - 1] = {
+              role: "assistant",
+              content: assistantContent,
+            };
+            return updated;
+          });
+        },
+        onDone: () => {},
+        onError: (err) => { throw new Error(err); },
+      });
     } catch {
       setMessages((prev) => {
         const updated = [...prev];
