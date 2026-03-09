@@ -12,16 +12,16 @@ export function useCartPersistence() {
 
   const syncToSupabase = useCallback(async (dispensaryId: string) => {
     if (!user) return null;
-    const { data: cart, error } = await supabase
+    const { data: cart, error } = await (supabase as any)
       .from("carts")
       .upsert({ user_id: user.id, dispensary_id: dispensaryId }, { onConflict: "user_id" })
       .select()
       .single();
     if (error || !cart) return null;
-    await supabase.from("cart_items").delete().eq("cart_id", cart.id);
+    await (supabase as any).from("cart_items").delete().eq("cart_id", cart.id);
     if (items.length > 0) {
-      await supabase.from("cart_items").insert(
-        items.map((i) => ({
+      await (supabase as any).from("cart_items").insert(
+        items.map((i: any) => ({
           cart_id: cart.id,
           product_id: i.product_id,
           quantity: i.quantity,
