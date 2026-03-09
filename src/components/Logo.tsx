@@ -5,7 +5,7 @@ const Logo = ({ compact = false }: { compact?: boolean }) => {
     <img
       src={logoImg}
       alt="Buddash.ai"
-      className={compact ? "h-8 w-auto" : "h-12 w-auto"}
+      className={compact ? "h-12 w-auto" : "h-16 w-auto"}
       
     />
   );
