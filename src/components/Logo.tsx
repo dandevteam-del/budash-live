@@ -5,8 +5,8 @@ const Logo = ({ compact = false }: { compact?: boolean }) => {
     <img
       src={logoImg}
       alt="Buddash.ai"
-      className={compact ? "h-12 w-auto" : "h-16 w-auto"}
-      
+      className={`${compact ? "h-14 w-auto" : "h-20 w-auto"} mix-blend-screen`}
+      style={{ filter: "brightness(1.1) contrast(1.05)" }}
     />
   );
 };
