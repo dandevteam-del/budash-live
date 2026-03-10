@@ -111,7 +111,7 @@ const Navbar = () => {
                       {loc.types.map((type) => (
                         <a
                           key={type}
-                          href="#menu"
+                          href={`/menu?type=${type.toLowerCase()}`}
                           className="text-[10px] font-semibold uppercase tracking-wider bg-primary/20 text-primary px-2 py-0.5 rounded hover:bg-primary/30 transition-colors"
                           style={{ fontFamily: "var(--font-display)" }}
                         >
@@ -214,7 +214,7 @@ const Navbar = () => {
             ))}
           </div>
           <a
-            href="#menu"
+            href="/menu"
             onClick={() => setMobileOpen(false)}
             className="block bg-primary text-primary-foreground px-6 py-3 text-center text-xs font-semibold uppercase tracking-widest rounded mt-4"
             style={{ fontFamily: "var(--font-display)" }}

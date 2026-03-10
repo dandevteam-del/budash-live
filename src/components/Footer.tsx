@@ -102,8 +102,8 @@ const Footer = () => {
             &copy; {new Date().getFullYear()} Buddash.ai. All rights reserved. SW Michigan cannabis marketplace.
           </p>
           <div className="flex gap-6 text-muted-foreground text-xs">
-            <a href="#" className="hover:text-primary transition-colors">Privacy Policy</a>
-            <a href="#" className="hover:text-primary transition-colors">Terms of Use</a>
+            <a href="/privacy" className="hover:text-primary transition-colors">Privacy Policy</a>
+            <a href="/terms" className="hover:text-primary transition-colors">Terms of Use</a>
           </div>
         </div>
       </div>

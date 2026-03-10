@@ -31,6 +31,8 @@ import CategoryCityPage from "./pages/category/CategoryCityPage";
 import StrainPage from "./pages/strains/StrainPage";
 import PriceComparison from "./pages/compare/PriceComparison";
 import ClaimDispensary from "./pages/dispensaries/ClaimDispensary";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
+import TermsOfUse from "./pages/TermsOfUse";
 
 // ── Phase 2: Dashboard Pages (lazy) ────────────────────────────────────────
 const DashboardBilling = lazy(() => import("./pages/dashboard/DashboardBilling"));
@@ -95,6 +97,8 @@ const App = () => (
               <Route path="/strains/:slug" element={<StrainPage />} />
               <Route path="/compare/:city" element={<PriceComparison />} />
               <Route path="/claim/:slug" element={<ClaimDispensary />} />
+              <Route path="/privacy" element={<PrivacyPolicy />} />
+              <Route path="/terms" element={<TermsOfUse />} />
 
               {/* Auth routes */}
               <Route path="/login" element={<Login />} />
